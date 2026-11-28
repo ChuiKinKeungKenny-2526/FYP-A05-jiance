@@ -48,10 +48,10 @@ id: DEC-003
 status: 已拍板
 title: 普通改動可先入產品 main 但要公開對齊；高風險必須確認後先入
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
-summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，可在產品 CI 通過後入產品 main，即使記憶尚未更新；現況板必須留下「代碼已入、記憶未確認」，唔可以無聲消失。高風險（攝取、密鑰、Artifact Registry hkparking、正式 Cloud Run 映像／流量／修訂、破壞 API 或已拍板架構、密鑰抹除類）必須確認後先入產品 main。細 diff 都可以係高風險。拆不開就只准喺分支準備。
+summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，可在產品 CI 通過後入產品 main。若官方記憶尚未對齊，現況板必須用 ALIGN-### 留下「代碼已入、記憶未確認」，唔可以無聲消失；純測試，或細改動而且已經完全對齊，唔使另開 ALIGN-###。高風險分類以 PACK.md 硬規則第 1 條為準，必須確認後先入產品 main。細 diff 都可以係高風險。拆不開就只准喺分支準備。
 links:
   - MASTER_DESIGN.md
   - EDGE_CASES.md
@@ -194,9 +194,9 @@ links:
 ```decision-item
 id: DEC-012
 status: 已駁回
-title: 唔用五個分開嘅 Discord 文字頻道做五種用法
+title: 用五個分開文字頻道代替論壇標籤
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 五個分開頻道容易貼錯，部份會長時間空白。改用一個論壇頻道，開帖時必選一個用法標籤；同一單改動跟同一帖，必要時改標籤。
@@ -210,9 +210,9 @@ links:
 ```decision-item
 id: DEC-013
 status: 已駁回
-title: 唔允許審查 AI 把對話自動寫入或「學」進官方記憶
+title: 讓審查 AI 把對話自動學進官方記憶
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 有啲現成工具會把對話吸收成記憶。呢套設計更嚴：官方記憶只可以由允許名單上嘅確認動作，對住指定版本寫入本 Git 倉庫。
@@ -227,9 +227,9 @@ links:
 ```decision-item
 id: DEC-014
 status: 已駁回
-title: 唔把 Firestore 當成第二份官方記憶
+title: 把官方記憶放進 Firestore 當第二真相
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: Firestore 日後最多只放待確認、歷史摘要同 Demo 捷徑。以資料庫代替本倉 Git 作為已拍板真相，已被駁回。
@@ -242,9 +242,9 @@ links:
 ```decision-item
 id: DEC-015
 status: 已駁回
-title: Discord 讚好、反應或一句 OK 永遠唔算確認
+title: 用讚好或一句 OK 當作確認
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 口頭或表情同意容易喺多人討論入面被誤讀，亦無法綁死建議版本。只有允許名單上嘅確認動作先寫得入已拍板。
@@ -258,9 +258,9 @@ links:
 ```decision-item
 id: DEC-016
 status: 已駁回
-title: 現成 PR 審查工具可以輔助，但不能取代確認權同官方記憶
+title: 用現成 PR 機器人取代確認權同官方記憶
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 市面 PR 機器人強喺掃代碼影響面，弱喺守住官方記憶同確認權。之後可以當輔助審查，但確認同記憶層留喺本套機制。
@@ -274,9 +274,9 @@ links:
 ```decision-item
 id: DEC-017
 status: 已駁回
-title: 唔為慳模型呼叫而用路徑死規則取代判斷
+title: 只用路徑規則取代 AI 判斷以節省模型呼叫
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 路徑篩查可以強制標高風險，但唔可以因為篩查冇打中，就自動當成普通改動。成果同漏網風險優先於減少模型呼叫。
@@ -290,9 +290,9 @@ links:
 ```decision-item
 id: DEC-018
 status: 已駁回
-title: 顧問不是必要閘口；亦唔可以自動批准或批量確認
+title: 顧問不在就無法確認，或改為自動批准
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 設計顧問只係顧問。顧問不在，指定確認人可以單獨對住同一建議版本確認。但唔可以改成自動批准，亦唔可以一次過確認多項。
@@ -305,9 +305,9 @@ links:
 ```decision-item
 id: DEC-019
 status: 已駁回
-title: 檢測倉唔加入產品 apply.yml，亦唔自動部署去產品雲端
+title: 在檢測倉加入產品 apply.yml 或自動部署去正式雲端
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
 summary: 即使為加快示範或審查，亦不喺本倉加入針對產品雲端嘅 apply workflow，更唔自動 terraform apply。正式 apply 只屬於產品倉、而且要等 gcp-apply 環境先存在並上鎖。

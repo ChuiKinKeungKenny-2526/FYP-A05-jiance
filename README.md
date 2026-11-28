@@ -34,6 +34,7 @@
 | [`HARNESS.md`](HARNESS.md) | 審查同確認手續：程式閘口 vs AI 判斷 |
 | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) | Discord 用法（已設計，入口尚未建成） |
 | [`scripts/check_memory_schema.py`](scripts/check_memory_schema.py) | 唔經模型嘅格式檢查 |
+| [`CODEOWNERS`](CODEOWNERS) | 已拍板文件嘅審查名單 |
 
 ## 檢查官方記憶格式
 
