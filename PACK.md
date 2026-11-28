@@ -20,7 +20,7 @@ required_files:
 **現行版本：PACK-v1.0**（2026-11-28）  
 若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
 
-- 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-檢測
+- 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 - 產品倉（唔係本倉）：https://github.com/YeeHimChow-2526/FYP-A05
 
 ## 去邊度睇

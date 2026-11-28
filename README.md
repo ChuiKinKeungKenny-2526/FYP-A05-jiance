@@ -2,6 +2,8 @@
 
 呢個倉庫係 FYP-A05 **官方記憶同架構審查約定**，獨立於產品 App 倉庫。
 
+公開網址：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
+
 - 產品倉（App、雲端程式、Terraform）：[https://github.com/YeeHimChow-2526/FYP-A05](https://github.com/YeeHimChow-2526/FYP-A05)
 - 本倉只保存已拍板認知、現況板、已知案例、決策紀錄，同之後雲端審查 AI 要遵守嘅 Harness
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
