@@ -129,6 +129,23 @@ def loc(path: Path, line: int, item_id: str | None = None) -> str:
     return f"{path.name}:{line}{suffix}"
 
 
+
+def related_decision_error(value: object, known_decision_ids: set[str]) -> str | None:
+    """If related_decision is present, it must be an existing DEC-###. Field itself is optional."""
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        return f"related_decision 必須係 DEC-### 編號，實際係 {value!r}"
+    text = value.strip()
+    if text == "" or text == "null":
+        return None
+    if not ID_RE.match(text) or not text.startswith("DEC-"):
+        return f"related_decision 必須係 DEC-### 編號，實際係 {text}"
+    if text not in known_decision_ids:
+        return f"related_decision 指向唔存在嘅決策 {text}"
+    return None
+
+
 def pack_body_outside_meta(text: str) -> str:
     """Return PACK.md text with pack-meta fences removed, for visible-version checks."""
     lines = text.splitlines()
@@ -177,6 +194,17 @@ def self_check() -> list[str]:
         failures.append("self-check: pack-meta 入面嘅版本不應算正文出現")
     if "PACK-v1.0" not in body:
         failures.append("self-check: 正文可見版本應被計入")
+    known_decs = {"DEC-001", "DEC-012"}
+    if related_decision_error(None, known_decs) is not None:
+        failures.append("self-check: 未填 related_decision 不應報錯")
+    if related_decision_error("DEC-001", known_decs) is not None:
+        failures.append("self-check: 已存在嘅 DEC-001 應通過")
+    if related_decision_error("PEND-001", known_decs) is None:
+        failures.append("self-check: 非 DEC 編號嘅 related_decision 應失敗")
+    if related_decision_error("not-an-id", known_decs) is None:
+        failures.append("self-check: 格式唔啱嘅 related_decision 應失敗")
+    if related_decision_error("DEC-999", known_decs) is None:
+        failures.append("self-check: 唔存在嘅 DEC 編號應失敗")
     return failures
 
 
@@ -469,12 +497,16 @@ def main() -> int:
                         f"{loc(path, line, item_id)}: {new_id} 嘅 supersedes 應包含 {item_id}"
                     )
 
+    decision_ids = {item_id for _, _, _, _, item_id in parsed_decisions}
     rejected_ids = {
         item_id
         for _, _, data, _, item_id in parsed_decisions
         if data.get("status") == "已駁回"
     }
     for path, line, data, section, item_id in parsed_memory:
+        rel_err = related_decision_error(data.get("related_decision"), decision_ids)
+        if rel_err:
+            errors.append(f"{loc(path, line, item_id)}: {rel_err}")
         links = data.get("links") if isinstance(data.get("links"), list) else []
         mentioned = {
             str(x).strip()
