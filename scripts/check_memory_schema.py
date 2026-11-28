@@ -37,6 +37,8 @@ FENCE_RE = re.compile(
     r"^```(pack-meta|memory-item|decision-item)\s*$"
 )
 HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
+LOCAL_URL_RE = re.compile(r"localhost|127\.0\.0\.1|0\.0\.0\.0")
+PACK_META_OPEN_RE = re.compile(r"^```pack-meta\s*$")
 
 ALLOWED_AREAS = {
     "攝取",
@@ -127,6 +129,57 @@ def loc(path: Path, line: int, item_id: str | None = None) -> str:
     return f"{path.name}:{line}{suffix}"
 
 
+def pack_body_outside_meta(text: str) -> str:
+    """Return PACK.md text with pack-meta fences removed, for visible-version checks."""
+    lines = text.splitlines()
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        if PACK_META_OPEN_RE.match(lines[i]):
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                i += 1
+            if i < len(lines) and lines[i].startswith("```"):
+                i += 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out)
+
+
+def self_check() -> list[str]:
+    """Small built-in checks; run as part of the normal invocation, no extra test runner."""
+    failures: list[str] = []
+    should_block = [
+        "https://127.0.0.1/health",
+        "https://0.0.0.0:8080/",
+        "https://localhost/admin",
+    ]
+    should_allow = [
+        "https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance",
+        "https://example.com/docs",
+    ]
+    for url in should_block:
+        if not LOCAL_URL_RE.search(url):
+            failures.append(f"self-check: 應拒絕本機網址但漏咗：{url}")
+    for url in should_allow:
+        if LOCAL_URL_RE.search(url):
+            failures.append(f"self-check: 誤把公開網址當成本機：{url}")
+    sample = (
+        "```pack-meta\n"
+        "pack_version: PACK-v9.9\n"
+        "```\n"
+        "\n"
+        "**現行版本：PACK-v1.0**\n"
+    )
+    body = pack_body_outside_meta(sample)
+    if "PACK-v9.9" in body:
+        failures.append("self-check: pack-meta 入面嘅版本不應算正文出現")
+    if "PACK-v1.0" not in body:
+        failures.append("self-check: 正文可見版本應被計入")
+    return failures
+
+
 def check_links(
     path: Path,
     line: int,
@@ -148,7 +201,7 @@ def check_links(
             errors.append(f"{loc(path, line, item_id)}: 唔接受未加密網址：{link}")
             continue
         if link.startswith("https://"):
-            if re.search(r"localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0", link):
+            if LOCAL_URL_RE.search(link):
                 errors.append(f"{loc(path, line, item_id)}: 唔接受本機網址：{link}")
             continue
         target = link.split("#", 1)[0].strip()
@@ -177,6 +230,12 @@ def main() -> int:
         help="倉庫根目錄（預設為當前目錄）",
     )
     args = parser.parse_args()
+    self_failures = self_check()
+    if self_failures:
+        print("格式檢查腳本自檢失敗：", file=sys.stderr)
+        for item in self_failures:
+            print(f"- {item}", file=sys.stderr)
+        return 2
     root = Path(args.root).resolve()
     errors: list[str] = []
 
@@ -224,7 +283,8 @@ def main() -> int:
                         f"{loc(pack_path, line)}: required_files 缺少檔案：{rel}"
                     )
         pack_text = pack_path.read_text(encoding="utf-8")
-        if is_nonempty_str(version) and str(version).strip() not in pack_text:
+        pack_body = pack_body_outside_meta(pack_text)
+        if is_nonempty_str(version) and str(version).strip() not in pack_body:
             errors.append(f"{PACK_FILE}: 正文未出現 pack_version {version}")
 
     memory_items: list[tuple[Path, int, dict, str]] = []

@@ -1,7 +1,7 @@
 # 精煉包
 
 ```pack-meta
-pack_version: PACK-v1.0
+pack_version: PACK-v1.1
 issued_on: "2026-11-28"
 required_files:
   - README.md
@@ -13,11 +13,12 @@ required_files:
   - HARNESS.md
   - DISCORD_USAGE.md
   - scripts/check_memory_schema.py
+  - CODEOWNERS
 ```
 
 呢份係**短地圖加硬規則**，唔係官方設計全文。做嘢前先讀完，再按需要打開下面嘅正文。
 
-**現行版本：PACK-v1.0**（2026-11-28）  
+**現行版本：PACK-v1.1**（2026-11-28）  
 若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
 
 - 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
@@ -33,6 +34,7 @@ required_files:
 | 已駁回、已被取代嘅決定 | [`DECISIONS.md`](DECISIONS.md) |
 | 審查、確認、程式閘口同暫行指引 | [`HARNESS.md`](HARNESS.md) |
 | Discord 頻道同標籤（已設計、未建成） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
+| 已拍板文件審查名單 | [`CODEOWNERS`](CODEOWNERS) |
 
 產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
 
@@ -46,4 +48,4 @@ required_files:
 
 補充（同樣有效）：未來嘅雲端審查 AI 唔可以自行確認，亦唔可以寫入已拍板正文。本系統唔寫入產品 App 嘅 Google Cloud 專案，亦唔自動 `terraform apply`。
 
-普通產品改動（介面、測試、實作已拍板設計、已標明而且唔觸及正式雲端嘅 Demo）可以在產品 CI 通過後合併進產品 `main`，即使官方記憶尚未更新；但現況板必須留下「代碼已入、記憶未確認」，唔可以無聲消失。若普通同高風險拆不開，只准喺分支準備，唔好話可以先入產品 `main`。
+普通產品改動（介面、測試、實作已拍板設計、已標明而且唔觸及正式雲端嘅 Demo）可以在產品 CI 通過後合併進產品 `main`。若官方記憶尚未對齊，現況板必須用 `ALIGN-###` 留下「代碼已入、記憶未確認」，唔可以無聲消失。純測試，或細改動而且已經同已拍板記憶完全對齊，唔使另開 `ALIGN-###`。若普通同高風險拆不開，只准喺分支準備，唔好話可以先入產品 `main`。
