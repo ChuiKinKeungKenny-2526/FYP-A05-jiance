@@ -1,0 +1,11 @@
+# 已拍板正文：合併前應經指定確認人審查。
+# 呢份名單本身唔會強制生效；要連同本倉 main 分支保護一齊，先至變成硬閘。
+# 分支保護由本倉擁有者稍後設定，見 HARNESS.md。
+# 機械人即使日後有窄寫入權，亦唔可以改呢啲已拍板正文。
+
+/MASTER_DESIGN.md @ChuiKinKeungKenny-2526
+/EDGE_CASES.md @ChuiKinKeungKenny-2526
+/DECISIONS.md @ChuiKinKeungKenny-2526
+/HARNESS.md @ChuiKinKeungKenny-2526
+/DISCORD_USAGE.md @ChuiKinKeungKenny-2526
+/CODEOWNERS @ChuiKinKeungKenny-2526

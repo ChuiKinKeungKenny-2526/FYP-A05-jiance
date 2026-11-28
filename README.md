@@ -1,0 +1,61 @@
+# FYP-A05 檢測
+
+呢個倉庫係 FYP-A05 **官方記憶同架構審查約定**，獨立於產品 App 倉庫。
+
+- 產品倉（App、雲端程式、Terraform）：[https://github.com/YeeHimChow-2526/FYP-A05](https://github.com/YeeHimChow-2526/FYP-A05)
+- 本倉只保存已拍板認知、現況板、已知案例、決策紀錄，同之後雲端審查 AI 要遵守嘅 Harness
+- 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
+- 同學唔使登入都可以讀呢個公開倉庫
+
+產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。
+
+## 點用精煉包
+
+做任何查詢、可行性判斷、改動建議或審查之前：
+
+1. 打開本倉嘅 [`PACK.md`](PACK.md)，把**成份短地圖**丟俾你用緊嘅編程 AI。
+2. 確認精煉包版本仍然係 [`PACK.md`](PACK.md) 開頭寫明嗰個；若過期，先更新再繼續。
+3. 按短地圖指示，再打開你今次用得着嘅正文（至少要睇 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)）。
+4. 詳細設計、已知案例、已駁回決定，用到先至打開，唔好假設舊對話已經係最新官方記憶。
+
+精煉包係目錄加硬規則，唔係把全部官方設計一次倒進去。
+
+## 文件
+
+| 檔案 | 用途 |
+|---|---|
+| [`PACK.md`](PACK.md) | 精煉包：短地圖、現行版本、硬規則 |
+| [`MASTER_DESIGN.md`](MASTER_DESIGN.md) | 已拍板設計；清楚標明「已設計但未實作」 |
+| [`EDGE_CASES.md`](EDGE_CASES.md) | 已知事件同邊緣案例，包括密鑰抹除類 |
+| [`CURRENT_STATUS.md`](CURRENT_STATUS.md) | 現況板：待確認、Demo 暫用、已知差距等 |
+| [`DECISIONS.md`](DECISIONS.md) | 可搜尋決策紀錄（已拍板、已駁回、已取代） |
+| [`HARNESS.md`](HARNESS.md) | 審查同確認手續：程式閘口 vs AI 判斷 |
+| [`DISCORD_USAGE.md`](DISCORD_USAGE.md) | Discord 用法（已設計，入口尚未建成） |
+| [`scripts/check_memory_schema.py`](scripts/check_memory_schema.py) | 唔經模型嘅格式檢查 |
+
+## 檢查官方記憶格式
+
+唔經語言模型。核對編號、分類、必填欄位同連結係咪合法：
+
+```sh
+python3 scripts/check_memory_schema.py
+```
+
+可選：`python3 scripts/check_memory_schema.py --root .`  
+成功完結碼係 0；有錯會列出檔案同項目編號。
+
+## 而家仲未做嘅
+
+以下已經設計，但**尚未建成**，唔好當成已經上線：
+
+- Discord 討論入口、檢查通知、待確認通知
+- 獨立雲端審查專案（Project B）同雲端第一線 AI
+- 指定確認人嘅「收集／確認」動作面
+- 產品倉 CI workflow 落地、`main` 保護、已上鎖嘅 `gcp-apply` 環境
+- 本倉分支保護實際生效
+
+產品倉把程式推上 GitHub **唔會**自動改產品雲端。本倉亦唔會加入產品用嘅 `apply.yml`，亦唔會對產品雲端做 `terraform apply`。
+
+## 安全
+
+唔好把密鑰、服務帳戶金鑰、`terraform.tfvars`、API 真值或任何秘密寫入本倉。需要引用產品雲端時，只寫已經公開出現喺產品倉官方文件嘅名稱（例如專案編號、地區、映像庫名），唔好寫入現行密鑰、密碼或未核實嘅即時釘值。

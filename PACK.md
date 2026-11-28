@@ -1,0 +1,49 @@
+# 精煉包
+
+```pack-meta
+pack_version: PACK-v1.0
+issued_on: "2026-11-28"
+required_files:
+  - README.md
+  - PACK.md
+  - MASTER_DESIGN.md
+  - EDGE_CASES.md
+  - CURRENT_STATUS.md
+  - DECISIONS.md
+  - HARNESS.md
+  - DISCORD_USAGE.md
+  - scripts/check_memory_schema.py
+```
+
+呢份係**短地圖加硬規則**，唔係官方設計全文。做嘢前先讀完，再按需要打開下面嘅正文。
+
+**現行版本：PACK-v1.0**（2026-11-28）  
+若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
+
+- 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-檢測
+- 產品倉（唔係本倉）：https://github.com/YeeHimChow-2526/FYP-A05
+
+## 去邊度睇
+
+| 要查 | 打開 |
+|---|---|
+| 已拍板設計、邊啲仲未建成 | [`MASTER_DESIGN.md`](MASTER_DESIGN.md) |
+| 已知案例、密鑰抹除類（表面得、其實唔同單） | [`EDGE_CASES.md`](EDGE_CASES.md) |
+| 而家有冇待確認、Demo 暫用、已知差距 | [`CURRENT_STATUS.md`](CURRENT_STATUS.md)（每次做嘢前必睇） |
+| 已駁回、已被取代嘅決定 | [`DECISIONS.md`](DECISIONS.md) |
+| 審查、確認、程式閘口同暫行指引 | [`HARNESS.md`](HARNESS.md) |
+| Discord 頻道同標籤（已設計、未建成） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
+
+產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
+
+## 硬規則（必須寫喺精煉包入面，唔好只靠另開長文）
+
+1. **高風險清單**（未確認前，唔入產品倉 `main`）：資料攝取／排程；密鑰；Artifact Registry `hkparking`；正式 Cloud Run 映像、流量或修訂；會破壞 API 或已拍板架構嘅改動；密鑰抹除類（表面睇落得，其實唔係同一單）。改動細唔等於低風險。
+2. **未確認嘅建議、Discord 傾偈、暫行指引，都唔係官方記憶。** 官方記憶只喺本 Git 倉庫嘅已拍板文件同現況板。舊傾偈唔可以蓋過 Git。
+3. **Emoji 反應、讚好、一句「OK」，永遠唔算確認。** 只有允許名單上嘅確認動作，先可以寫入已拍板。
+4. **Proposed ≠ 已拍板。** 建議、可行性、同學編程 AI 嘅計劃、尚未確認嘅暫行指引，一律不是已拍板。
+5. 若精煉包版本過期，先更新再做判斷。
+
+補充（同樣有效）：未來嘅雲端審查 AI 唔可以自行確認，亦唔可以寫入已拍板正文。本系統唔寫入產品 App 嘅 Google Cloud 專案，亦唔自動 `terraform apply`。
+
+普通產品改動（介面、測試、實作已拍板設計、已標明而且唔觸及正式雲端嘅 Demo）可以在產品 CI 通過後合併進產品 `main`，即使官方記憶尚未更新；但現況板必須留下「代碼已入、記憶未確認」，唔可以無聲消失。若普通同高風險拆不開，只准喺分支準備，唔好話可以先入產品 `main`。
