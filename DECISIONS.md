@@ -48,10 +48,10 @@ id: DEC-003
 status: 已拍板
 title: 普通改動可先入產品 main 但要公開對齊；高風險必須確認後先入
 date: "2026-11-28"
-revision: v2
+revision: v3
 supersedes: []
 superseded_by: null
-summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，可在產品 CI 通過後入產品 main。若官方記憶尚未對齊，現況板必須用 ALIGN-### 留下「代碼已入、記憶未確認」，唔可以無聲消失；純測試，或細改動而且已經完全對齊，唔使另開 ALIGN-###。高風險分類以 PACK.md 硬規則第 1 條為準，必須確認後先入產品 main。細 diff 都可以係高風險。拆不開就只准喺分支準備。
+summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，可在產品 CI 通過後入產品 main。若官方記憶尚未對齊，現況板必須用 ALIGN-### 留下「代碼已入、記憶未確認」，唔可以無聲消失；純測試，或細改動而且已經完全對齊，唔使另開 ALIGN-###。已入產品 main 嘅 Demo 暫用，記作 DEMO-###，唔好改用 ALIGN。高風險分類以 PACK.md 硬規則第 1 條為準，必須確認後先入產品 main。細 diff 都可以係高風險。拆不開就只准喺分支準備。
 links:
   - MASTER_DESIGN.md
   - EDGE_CASES.md

@@ -129,6 +129,33 @@ def loc(path: Path, line: int, item_id: str | None = None) -> str:
     return f"{path.name}:{line}{suffix}"
 
 
+
+def normalize_related_decision(value: object) -> str | None:
+    """Strip whitespace; treat missing, empty, or null as omitted."""
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if text == "" or text == "null":
+        return None
+    return text
+
+
+def related_decision_error(value: object, known_decision_ids: set[str]) -> str | None:
+    """If related_decision is present, it must be an existing DEC-###. Field itself is optional."""
+    if value is not None and not isinstance(value, str):
+        return f"related_decision 必須係 DEC-### 編號，實際係 {value!r}"
+    text = normalize_related_decision(value)
+    if text is None:
+        return None
+    if not ID_RE.match(text) or not text.startswith("DEC-"):
+        return f"related_decision 必須係 DEC-### 編號，實際係 {text}"
+    if text not in known_decision_ids:
+        return f"related_decision 指向唔存在嘅決策 {text}"
+    return None
+
+
 def pack_body_outside_meta(text: str) -> str:
     """Return PACK.md text with pack-meta fences removed, for visible-version checks."""
     lines = text.splitlines()
@@ -177,6 +204,25 @@ def self_check() -> list[str]:
         failures.append("self-check: pack-meta 入面嘅版本不應算正文出現")
     if "PACK-v1.0" not in body:
         failures.append("self-check: 正文可見版本應被計入")
+    known_decs = {"DEC-001", "DEC-012"}
+    if related_decision_error(None, known_decs) is not None:
+        failures.append("self-check: 未填 related_decision 不應報錯")
+    if related_decision_error("DEC-001", known_decs) is not None:
+        failures.append("self-check: 已存在嘅 DEC-001 應通過")
+    if related_decision_error("PEND-001", known_decs) is None:
+        failures.append("self-check: 非 DEC 編號嘅 related_decision 應失敗")
+    if related_decision_error("not-an-id", known_decs) is None:
+        failures.append("self-check: 格式唔啱嘅 related_decision 應失敗")
+    if related_decision_error("DEC-999", known_decs) is None:
+        failures.append("self-check: 唔存在嘅 DEC 編號應失敗")
+    if related_decision_error(" DEC-001 ", known_decs) is not None:
+        failures.append("self-check: 前後空白嘅有效 DEC 應通過")
+    rejected_sample = {"DEC-012"}
+    padded = normalize_related_decision(" DEC-012 ")
+    if padded != "DEC-012" or padded not in rejected_sample:
+        failures.append("self-check: 前後空白嘅已駁回 DEC 應視為同一編號")
+    if normalize_related_decision(None) is not None or normalize_related_decision("  ") is not None:
+        failures.append("self-check: 空白或未填嘅 related_decision 應視為省略")
     return failures
 
 
@@ -469,20 +515,25 @@ def main() -> int:
                         f"{loc(path, line, item_id)}: {new_id} 嘅 supersedes 應包含 {item_id}"
                     )
 
+    decision_ids = {item_id for _, _, _, _, item_id in parsed_decisions}
     rejected_ids = {
         item_id
         for _, _, data, _, item_id in parsed_decisions
         if data.get("status") == "已駁回"
     }
     for path, line, data, section, item_id in parsed_memory:
+        rel_err = related_decision_error(data.get("related_decision"), decision_ids)
+        if rel_err:
+            errors.append(f"{loc(path, line, item_id)}: {rel_err}")
         links = data.get("links") if isinstance(data.get("links"), list) else []
         mentioned = {
             str(x).strip()
             for x in links
             if isinstance(x, str) and str(x).strip() in rejected_ids
         }
-        if data.get("related_decision") in rejected_ids:
-            mentioned.add(str(data.get("related_decision")).strip())
+        rel_id = normalize_related_decision(data.get("related_decision"))
+        if rel_id is not None and rel_id in rejected_ids:
+            mentioned.add(rel_id)
         if mentioned and not data.get("revert_remaining") is True:
             errors.append(
                 f"{loc(path, line, item_id)}: 已駁回項目唔應留喺現況板，"
