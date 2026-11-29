@@ -1,8 +1,8 @@
 # 精煉包
 
 ```pack-meta
-pack_version: PACK-v1.2
-issued_on: "2026-11-28"
+pack_version: PACK-v1.3
+issued_on: "2026-11-29"
 required_files:
   - README.md
   - PACK.md
@@ -18,11 +18,12 @@ required_files:
 
 呢份係**短地圖加硬規則**，唔係官方設計全文。做嘢前先讀完，再按需要打開下面嘅正文。
 
-**現行版本：PACK-v1.2**（2026-11-28）  
+**現行版本：PACK-v1.3**（2026-11-29）  
 若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
 
 - 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
-- 產品倉（唔係本倉）：https://github.com/YeeHimChow-2526/FYP-A05
+- 產品倉（唔係本倉）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05
+- 對齊產品官方 `main`：2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22 合併）。該次合併之後冇官方 apply。
 
 ## 去邊度睇
 
@@ -36,7 +37,9 @@ required_files:
 | Discord 頻道同標籤（已設計、未建成） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
 | 已拍板文件審查名單 | [`CODEOWNERS`](CODEOWNERS) |
 
-產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
+產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
+
+擷取窗口、`raw/` 生命週期、產品 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地；現況板唔再把佢哋列做差距或未做。把程式推上 GitHub 仍然唔會自動 apply。正式服務映像未回到 `hkparking`、原文欄精簡、Discord／Project B／收集確認面仍然未完成。見 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。
 
 ## 硬規則（必須寫喺精煉包入面，唔好只靠另開長文）
 

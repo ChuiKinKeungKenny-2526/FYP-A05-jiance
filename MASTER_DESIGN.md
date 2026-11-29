@@ -2,7 +2,7 @@
 
 呢份係檢測系統同產品治理層嘅已拍板設計。產品實作細節以產品倉官方文件為準，本倉只保留審查同記憶層需要用到嘅指針，唔另寫第二份產品基線。
 
-產品倉：https://github.com/YeeHimChow-2526/FYP-A05
+產品倉：https://github.com/ChuiKinKeungKenny-2526/FYP-A05
 
 閱讀時請分清兩種標記：
 
@@ -13,10 +13,10 @@
 
 | 倉庫 | 責任 | 唔做 |
 |---|---|---|
-| 產品倉 `YeeHimChow-2526/FYP-A05` | 泊車副駕 App、後端、Terraform、產品 CI／日後正式 apply | 唔存放本系統嘅官方記憶全文 |
+| 產品倉 `ChuiKinKeungKenny-2526/FYP-A05` | 泊車副駕 App、後端、Terraform、產品 CI 同官方 apply | 唔存放本系統嘅官方記憶全文 |
 | 本檢測倉 | 官方記憶、現況板、決策紀錄、審查約定 | 唔放產品應用程式碼；唔寫入產品雲端；唔加入產品用嘅 `apply.yml` |
 
-把程式推上產品倉 **唔會**自動改產品雲端。產品倉第一版 CI／CD 設計見 [`docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)；統一起點同已知差距見 [`docs/UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)。
+把程式推上產品倉 **唔會**自動改產品雲端。產品倉第一版 CI／CD 設計見 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)；統一起點見 [`docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)；官方現況見 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。對齊產品官方 `main` 至 2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）；該次合併之後冇官方 apply。
 
 **已拍板：** 產品倉入 `main`，同更新官方記憶，係兩道分開嘅閘。
 
@@ -67,7 +67,7 @@
 
 **第一期自動審查範圍（已設計但未實作）：** 只審對住產品倉 `main` 嘅 pull request，唔審每一個直接推去工作分支嘅 commit。若有 PR 但未開討論帖，系統應自動開一張審查帖（建成後先生效）。
 
-歡迎細、可增量嘅 PR。產品 CI 本身尚未落地，見第 9 節；唔好宣稱產品 CI 而家已經自動跑緊。
+歡迎細、可增量嘅 PR。產品倉 pull request 檢查已經喺產品 `main`（見第 9 節同產品倉 `docs/CICD_DESIGN.md`）。推送仍然唔會自動 apply。
 
 ## 6. 同學五種用法
 
@@ -76,7 +76,7 @@
 1. 查詢／齋討論：問而家官方點定、現況板有咩、已知差距。唔改官方記憶。
 2. 可行性初探：粗略想改，未提交、未推代碼，先問可唔可以、會唔會動全局。唔入待確認。
 3. 提交改動建議：已整理好建議，交入篩選。唔影響全局：喺原討論回完就結束。會影響或篩唔清：入現況板待確認，並通知確認人。
-4. 請審查、準備入 main：對住已有產品 PR。先過產品 CI（落地後），再做審查。普通可入；高風險要確認後先入。
+4. 請審查、準備入 main：對住已有產品 PR。先過產品倉 CI，再做審查。普通可入；高風險要確認後先入。
 5. 解釋檢查失敗：用人話解釋 CI 或其他檢查點解不過，同下一步。
 
 同一單改動由傾、評估、交建議、到貼 PR，都留喺同一討論跟住做，必要時改標籤。只有換成另一件唔同嘅事，先開新討論。若有人另開咗，審查方應連返舊討論，唔好變成兩段失散紀錄。CI 失敗優先喺嗰單審查討論解釋。
@@ -114,17 +114,23 @@ Demo 暫用必須寫「用到幾時」。過期之後，收集時要再出現，
 
 **已拍板：**
 
-- 唔自動部署、唔自動 `terraform apply` 去產品雲端。
-- 日後正式 apply 只可以經產品倉 GitHub Environment `gcp-apply`，而且要等呢個環境已經存在、並設好必須審批嘅確認人之後，先至加產品倉嘅 apply workflow。
-- 本檢測倉**唔會**加入產品用嘅 `apply.yml`。
+- 唔自動部署、唔自動 `terraform apply` 去產品雲端。把程式推上 GitHub 仍然唔會自動 apply。
+- 產品倉官方 apply 路徑已經喺產品 `main`：`.github/workflows/apply.yml` 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 GitHub Environment `gcp-apply` 批准。`push` 或 `pull_request` 唔會自動 apply。細節見產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
+- 本檢測倉**唔會**加入產品用嘅 `apply.yml`，亦唔改產品倉分支保護。
 
-**已設計但未實作／尚未落地（唔好當成已經在跑）：**
+**已經喺產品 main 或本倉生效（唔好再寫成未落地）：**
 
-- 產品倉 CI workflow（測試、只讀 `terraform plan`）仍待落地；設計見產品倉 `docs/CICD_DESIGN.md`。
-- 產品倉 `main` 保護，同已上鎖嘅 `gcp-apply` 環境，要產品倉擁有者先設定。
-- 本倉對已拍板文件嘅分支保護，要本倉擁有者稍後設定；[`CODEOWNERS`](CODEOWNERS) 先記錄審查名單，本身尚未變成硬閘。
+- 產品倉 CI 路徑（按改動範圍檢查、只讀 `terraform plan`、唔 apply）已經喺產品 `main`。設計同而家嘅範圍見產品倉 `docs/CICD_DESIGN.md`。本倉唔複製該 workflow。
+- 產品倉 `main` 保護同 GitHub Environment `gcp-apply` 以產品倉 `docs/OFFICIAL_STATUS.md` 為準。本倉唔改產品倉保護。
+- 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間）。必須 1 次批准審查、`require_code_owner_reviews` 係 true、`dismiss_stale_reviews` 係 true、`enforce_admins` 係 true；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；`allow_force_pushes` 係 false、`allow_deletions` 係 false。見 [`HARNESS.md`](HARNESS.md) 第 7 節同 [`CODEOWNERS`](CODEOWNERS)。
 
-已知、有意保留嘅產品差距（攝取排程、`raw/` 生命週期等）以產品倉 `docs/UNIFIED_BASELINE.md` 為準，並列喺 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。第一版產品 CD 設計寫明唔會順便改呢啲項目。
+**仍然係已知差距或未確認（唔好當成已經完結）：**
+
+- 正式服務映像仍然未回到 Artifact Registry `hkparking`（現況板 `GAP-003`）。未補返之前，唔好改服務映像、流量修訂，或為換密鑰而改 `backend_secret_reload_ts`。本倉唔複製 digest，亦唔叫人重建映像庫。
+- 有正式 Cloud Run 修訂曾經 `Ready=False`（現況板 `GAP-004`）。唔宣稱而家係唔係仍然非 Ready；即時值未喺本倉核實。
+- 邊啲原文欄可以刪，仍然未確認（現況板 `Q-001`）。第一版產品 CD 唔會順便做欄位精簡。
+
+擷取排程同 `raw/` 生命週期已經按產品官方文件落地，唔再係現況板差距。官方 Terraform 排程（香港時間，時區 `Asia/Hong_Kong`）係：繁忙 07:30–09:30 同 17:30–20:00 每 5 分鐘（端點包含）、夜間 01:00–06:00 每 60 分鐘、其餘每 15 分鐘而且唔同繁忙／夜間時刻重疊。原有工作名 `parking-data-ingest` 同 `parking-data-ingest-overnight` 保留。2026-11-29 20:22（香港時間）官方 apply [46261781438](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46261781438)（產品 `main` `02ace77`）係 13 項新增、2 個排程更新、0 項銷毀；線上有 15 個 ENABLED 嘅 `parking-data-ingest*` 工作。其後 21:23:56（香港時間）官方 apply [46267081130](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46267081130) 對 13 個工作做咗原位 `retry_count=0` 更新，冇銷毀。`raw/td_carpark/` 同 `raw/td_meters/` 嘅物件 90 日後刪除（2026-11-29 19:21 香港時間起生效）。`history/` 階梯不變（30 日 Nearline、90 日 Coldline、365 日 Archive、730 日刪除）。即時快照、`regions/`、`static/`、`manifest.json` 不受影響。用預設 tfvars 跑計劃而會關掉擷取，必須失敗關閉。見 [`EDGE_CASES.md`](EDGE_CASES.md)。
 
 ## 10. 程式閘口同 AI 判斷
 
@@ -152,7 +158,7 @@ python3 scripts/check_memory_schema.py
 - 獨立雲端審查專案（Project B；稍後由確認人另行開立同充值）。只審查產品，唔寫入產品雲端。
 - 雲端第一線 AI、自動開審查帖、確認／駁回後自動回流。
 - 指定確認人嘅兩個確認入口：（甲）對話「收集」流程；（乙）只有擁有者可用嘅後備動作面（私人頻道掣或細確認頁係同一後備入口嘅實作選擇）。兩個入口共用允許名單同審計。
-- 產品倉 CI 落地、`main` 保護、`gcp-apply`。
-- 本倉分支保護生效。
+
+產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，見第 9 節。唔再列做未實作。
 
 在確認掣／動作面建成之前，官方記憶**唔會凍結**。而家正式確認或更新已拍板文件嘅有效做法，係喺本檢測倉開 pull request，跑 `python3 scripts/check_memory_schema.py` 並必須通過，再由指定確認人審查後合併。呢個同之後嘅確認閘口係同一道閘，只係暫時用 GitHub PR 做動作面。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。討論可以喺其他地方進行，但未確認內容唔入已拍板。

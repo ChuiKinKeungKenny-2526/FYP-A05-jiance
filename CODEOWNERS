@@ -1,6 +1,9 @@
 # 已拍板正文：合併前應經指定確認人審查。
-# 呢份名單本身唔會強制生效；要連同本倉 main 分支保護一齊，先至變成硬閘。
-# 分支保護由本倉擁有者稍後設定，見 HARNESS.md。
+# 本倉 main 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間）。
+# 必須 pull request 審查（required_approving_review_count=1）、
+# require_code_owner_reviews=true、dismiss_stale_reviews=true、enforce_admins=true。
+# 冇必需要求嘅狀態檢查；本倉冇 GitHub Actions workflow，格式檢查仍然本地跑。
+# allow_force_pushes=false，allow_deletions=false。詳見 HARNESS.md 第 7 節。
 # 機械人即使日後有窄寫入權，亦唔可以改呢啲已拍板正文。
 #
 # PACK.md 嘅硬規則必須受保護。若日後機械人只需要更新版本戳，應用窄權限或開 pull request，

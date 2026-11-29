@@ -146,14 +146,15 @@ id: DEC-009
 status: 已拍板
 title: 檢測倉同 Project B 都唔寫入產品雲端；唔自動 terraform apply
 date: "2026-11-28"
-revision: v1
+revision: v2
 supersedes: []
 superseded_by: null
-summary: 產品 App 雲端專案 total-velocity-507606-q2（asia-east2）只可以由產品倉日後經已上鎖嘅 GitHub Environment gcp-apply 正式更新，而且要等該環境存在並設好必須審批之後，先加產品 apply workflow。本檢測倉唔加入產品 apply.yml，亦唔對產品雲端 apply。未來 Project B 冇寫入產品專案嘅權限。把程式推上 GitHub 本身唔會自動改產品雲端。
+summary: 產品 App 雲端專案 total-velocity-507606-q2（asia-east2）只可以由產品倉官方 apply 路徑更新。該路徑已經喺產品 main：.github/workflows/apply.yml 只可以由 main 以 workflow_dispatch 觸發，要輸入 APPLY，並經 GitHub Environment gcp-apply 批准；push 或 pull request 唔會自動 apply。本檢測倉唔加入產品 apply.yml，亦唔對產品雲端 apply，亦唔改產品倉分支保護。未來 Project B 冇寫入產品專案嘅權限。把程式推上 GitHub 本身唔會自動改產品雲端。
 links:
   - MASTER_DESIGN.md
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md
 ```
 
 ### DEC-010 精煉包用短地圖，已駁回必須可搜尋
@@ -307,10 +308,10 @@ id: DEC-019
 status: 已駁回
 title: 在檢測倉加入產品 apply.yml 或自動部署去正式雲端
 date: "2026-11-28"
-revision: v2
+revision: v3
 supersedes: []
 superseded_by: null
-summary: 即使為加快示範或審查，亦不喺本倉加入針對產品雲端嘅 apply workflow，更唔自動 terraform apply。正式 apply 只屬於產品倉、而且要等 gcp-apply 環境先存在並上鎖。
+summary: 即使為加快示範或審查，亦不喺本倉加入針對產品雲端嘅 apply workflow，更唔自動 terraform apply。正式 apply 只屬於產品倉已經喺產品 main 嘅官方路徑（GitHub Environment gcp-apply）；本倉仍然唔加入該 workflow。
 links:
   - DEC-009
 ```

@@ -24,27 +24,33 @@
 
 ## 攝取同排程
 
-產品倉官方統一文件寫明：而家運行緊嘅擷取排程（香港時間）係 6:00–23:59 每 5 分鐘、0:00–5:59 每 15 分鐘，即 cron `*/5 6-23 * * *` 同 `*/15 0-5 * * *`。呢個同之前講定嘅繁忙／夜間時段並不一致，而且係**有意保留**嘅差距，唔好當成文件寫錯，亦唔好喺第一版 CD 順便改掉。
+產品倉官方文件寫明：擷取排程已經係之前講定嘅窗口，唔再係未落地差距。官方 Terraform 排程（香港時間，時區 `Asia/Hong_Kong`）時段端點包含在內，各工作唔會喺同一分鐘重疊：
 
-來源：[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[產品倉 README 排程表](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。
+- 繁忙 07:30–09:30 同 17:30–20:00：每 5 分鐘
+- 夜間 01:00–06:00：每 60 分鐘
+- 其餘時間：每 15 分鐘，而且唔包括上面繁忙同夜間嗰啲時刻
 
-另外，產品倉 CI／CD 設計寫明：用倉庫預設值跑 `terraform plan` 會把 `ingestion_enabled` 當成關閉，計劃可能提出拆掉而家運行緊嘅擷取工作同排程。呢類計劃必須失敗，唔可以當跳過。見 [產品倉 `docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。
+原有工作名 `parking-data-ingest` 同 `parking-data-ingest-overnight` 保留。2026-11-29 20:22（香港時間）官方 apply [46261781438](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46261781438)（產品 `main` `02ace77`）係 13 項新增、2 個排程更新、0 項銷毀。線上有 15 個 ENABLED 嘅 `parking-data-ingest*` Cloud Scheduler 工作。其後 2026-11-29 21:23:56（香港時間）官方 apply [46267081130](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46267081130) 對 13 個工作做咗原位 `retry_count=0` 更新，冇銷毀。對齊用嘅產品 `main` 尖端係 2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）；該次合併之後冇官方 apply。
 
-審查攝取改動時要問：係想改已講定嘅理想時段、改現況 cron、定係無意間用錯變數令計劃拆掉擷取？三者唔係同一單。
+來源：[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[產品倉 `docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。邊界分鐘嘅例子以呢兩份為準，本倉唔另寫第二份排程表。
+
+用倉庫預設值跑 `terraform plan` 會把 `ingestion_enabled` 當成關閉，計劃可能提出拆掉而家運行緊嘅擷取工作同排程。呢類計劃必須失敗關閉，唔可以當跳過。見 [產品倉 `docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。本檢測倉唔寫入產品雲端，亦唔自動 `terraform apply`。
+
+審查攝取改動時要問：係想改而家已經生效嘅講定窗口、係想改返舊嘅 6:00–23:59／0:00–5:59 cron、定係無意間用錯變數令計劃拆掉擷取？三者唔係同一單。
 
 ## 儲存生命週期
 
-儲存桶而家嘅自動降溫同刪除，只覆蓋 `history/`。擷取原文喺 `raw/td_carpark/` 同 `raw/td_meters/`，呢兩條路徑而家冇生命週期，會一直堆積。即時快照唔受呢組 `history/` 規則影響。呢項亦係有意保留嘅差距。
+`raw/` 生命週期已經寫入官方 Terraform，並已套用（2026-11-29 19:21 香港時間起生效）。`raw/td_carpark/` 同 `raw/td_meters/` 下面嘅物件 90 日後刪除。`history/` 階梯不變：30 日轉 Nearline、90 日轉 Coldline、365 日轉 Archive、730 日刪除。即時快照、`regions/`、`static/`、`manifest.json` 不受影響。
 
-來源：[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)。產品倉 README 亦寫明 Terraform 只為 `history/` 定義生命週期（Nearline / Coldline / Archive／到期刪除）。
+來源：[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[產品倉 `docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[產品倉 README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。
 
-唔好把「幫 `raw/` 加生命週期」當成已經拍板；要改必須走待確認，並評估刪除影響。
+再改保留日數，或把刪除規則伸去即時快照、`regions/`、`static/`、`manifest.json`，仍然要走待確認，並評估刪除影響。本倉唔寫入產品雲端，亦唔自動 apply。
 
 ## Artifact Registry 同正式映像
 
 產品倉 CI／CD 設計寫明：後端服務映像用已釘嘅現況 digest；**未將該映像重新放入 Artifact Registry 之前**，唔好喺計劃入面改服務映像、流量修訂，或者為咗換密鑰而改 `backend_secret_reload_ts`，否則計劃會嘗試開新修訂並失敗。計劃若要銷毀或重建 `hkparking` 映像庫，CI 亦應直接失敗。
 
-呢個同「映像庫已經重建、但正式服務所用映像尚未回到庫入面」屬同一類已知風險。本倉**唔複製、唔更新**產品倉入面嘅映像釘值。要核對現行釘值，去產品倉 [`docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。
+呢個同「映像庫已經重建、但正式服務所用映像尚未回到庫入面」屬同一類已知風險。2026-11-29 對齊產品官方 `main` 時，呢項仍然係差距。本倉**唔複製、唔更新**產品倉入面嘅映像釘值。要核對現行釘值，去產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
 
 **唔好叫人重建映像庫來「修」呢項。** 呢類改動屬高風險，要確認後先入產品 `main`，更唔可以未確認就 apply。
 

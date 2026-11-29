@@ -87,18 +87,27 @@
 - 密鑰抹除類，或同 [`EDGE_CASES.md`](EDGE_CASES.md) 對唔清嘅相似事件
 - Terraform 計劃會銷毀／重建上述資源，或漏咗 `ingestion_enabled = true` 而提出拆掉擷取
 
-產品倉 CI 設計對「計劃要直接失敗」嘅情況，見 [產品倉 `docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。呢度只引用，唔複製即時釘值。
+產品倉 CI 設計對「計劃要直接失敗」嘅情況，見 [產品倉 `docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。呢度只引用，唔複製即時釘值。
 
-## 7. 已拍板文件保護（後續由本倉擁有者設定）
+## 7. 已拍板文件保護（本倉 main 已經開啟）
 
-[`CODEOWNERS`](CODEOWNERS) 已列出已拍板正文嘅審查名單。要變成硬閘，仲需要：
+[`CODEOWNERS`](CODEOWNERS) 列出已拍板正文嘅審查名單。本倉擁有者已於 2026-11-29 約 21:52（香港時間）開啟本倉 `main` 嘅經典分支保護。當時核對到嘅設定：
 
-- 本倉 `main` 分支保護：必須經 pull request，已拍板檔要經 CODEOWNERS 審查
+- 必須經 pull request 審查：`required_approving_review_count` 係 1
+- `require_code_owner_reviews` 係 true（已拍板檔要經 CODEOWNERS 審查）
+- `dismiss_stale_reviews` 係 true
+- `enforce_admins` 係 true
+- 冇必需要求嘅狀態檢查。本倉冇 GitHub Actions workflow；格式檢查仍然喺本地跑 `python3 scripts/check_memory_schema.py`。唔好為咗呢條檢查而喺本倉加 workflow
+- `allow_force_pushes` 係 false
+- `allow_deletions` 係 false
+
+其他仍然有效嘅約定：
+
 - 唔好直接推送改已拍板正文
 - 機械人若有寫入權，只限現況板待確認／狀態（`CURRENT_STATUS.md` 有意唔列入 CODEOWNERS）
 - `PACK.md` 硬規則必須受保護；若日後只需要更新版本戳，應用窄權限或開 pull request，唔好整份檔都唔保護
 
-呢項屬已設計、尚未由擁有者開啟。見現況板 `IDEA-005`。
+呢項已經生效。產品倉嘅分支保護以產品倉官方文件為準，本倉唔改產品倉保護。
 
 ## 8. 格式檢查（而家就可以跑）
 

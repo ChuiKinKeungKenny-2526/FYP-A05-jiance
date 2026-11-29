@@ -4,12 +4,12 @@
 
 公開網址：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 
-- 產品倉（App、雲端程式、Terraform）：[https://github.com/YeeHimChow-2526/FYP-A05](https://github.com/YeeHimChow-2526/FYP-A05)
+- 產品倉（App、雲端程式、Terraform）：[https://github.com/ChuiKinKeungKenny-2526/FYP-A05](https://github.com/ChuiKinKeungKenny-2526/FYP-A05)
 - 本倉只保存已拍板認知、現況板、已知案例、決策紀錄，同之後雲端審查 AI 要遵守嘅 Harness
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
 - 同學唔使登入都可以讀呢個公開倉庫
 
-產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/CICD_DESIGN.md`](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。
+產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。對齊產品官方 `main` 至 2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）；該次合併之後冇官方 apply。
 
 ## 點用精煉包
 
@@ -54,10 +54,13 @@ python3 scripts/check_memory_schema.py
 - Discord 討論入口、檢查通知、待確認通知
 - 獨立雲端審查專案（Project B）同雲端第一線 AI
 - 指定確認人嘅「收集／確認」動作面
-- 產品倉 CI workflow 落地、`main` 保護、已上鎖嘅 `gcp-apply` 環境
-- 本倉分支保護實際生效
 
-產品倉把程式推上 GitHub **唔會**自動改產品雲端。本倉亦唔會加入產品用嘅 `apply.yml`，亦唔會對產品雲端做 `terraform apply`。
+以下**已經落地**，唔好再寫成未做：
+
+- 產品倉 CI 路徑，同官方 `apply.yml` 加 GitHub Environment `gcp-apply`，已經喺產品 `main`。正式 apply 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 `gcp-apply` 批准。把程式推上 GitHub **仍然唔會**自動 apply。見產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
+- 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間）。必須 1 次批准審查、要 CODEOWNERS 審查、陳舊審查會作廢、管理員都要守規則；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；唔准強推、唔准刪分支。見 [`HARNESS.md`](HARNESS.md) 第 7 節。
+
+產品倉把程式推上 GitHub **唔會**自動改產品雲端。本倉亦唔會加入產品用嘅 `apply.yml`，亦唔會對產品雲端做 `terraform apply`。本倉唔加 GitHub Actions workflow，亦唔改產品倉分支保護。
 
 ## 安全
 
