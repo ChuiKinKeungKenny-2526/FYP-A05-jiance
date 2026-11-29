@@ -46,38 +46,9 @@ Demo 同 ALIGN 唔好混用：已入產品 `main`、而且係 Demo 暫用嘅，�
 
 ## 已知差距
 
-以下項目來自產品倉官方文件，或已記錄喺審查設計入面嘅已知事件類型。本板**唔寫**未核實嘅即時釘值、現況度量或修訂名稱。
+以下項目來自產品倉官方文件，或已記錄喺審查設計入面嘅已知事件類型。本板**唔寫**未核實嘅即時釘值、現況度量或修訂名稱，亦唔複製正式服務映像 digest。
 
-### GAP-001 擷取排程同已講定時段不一致
-
-```memory-item
-id: GAP-001
-category: 已知差距
-who: 產品倉官方文件
-what: 現況擷取排程（香港時間）係 6:00–23:59 每 5 分鐘、0:00–5:59 每 15 分鐘，對應 cron */5 6-23 * * * 同 */15 0-5 * * *。之前講定嘅係繁忙時段 07:30–09:30 同 17:30–20:00 每 5 分鐘、夜間 01:00–06:00 每 1 小時、其餘每 15 分鐘。呢項係統一時有意保留嘅差距，唔好當成文件筆誤，亦唔好喺第一版 CD 順便改掉。
-area: 攝取
-until_when: null
-links:
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
-revision: v1
-```
-
-### GAP-002 生命週期只覆蓋 history/，raw/ 沒有自動清理
-
-```memory-item
-id: GAP-002
-category: 已知差距
-who: 產品倉官方文件
-what: 儲存桶而家嘅自動降溫同刪除只覆蓋 history/。擷取原文放喺 raw/td_carpark/ 同 raw/td_meters/，呢兩條路徑而家冇生命週期，會一直堆積。即時快照唔受呢組 history/ 規則影響。呢項係有意保留嘅差距。
-area: 資料生命週期
-until_when: null
-links:
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/README.md
-revision: v1
-```
+擷取排程同 `raw/` 生命週期已經按產品官方文件落地，唔再列喺呢度。見 [`EDGE_CASES.md`](EDGE_CASES.md)、[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md) 同 [產品倉 `docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
 
 ### GAP-003 正式服務映像尚未回到 Artifact Registry hkparking
 
@@ -85,13 +56,14 @@ revision: v1
 id: GAP-003
 category: 已知差距
 who: 產品倉官方文件
-what: 後端服務映像仍然用產品倉 CI／CD 設計入面已釘嘅現況 digest。未將該映像重新放入 Artifact Registry 之前，計劃唔好改服務映像、流量修訂，或為換密鑰而改 backend_secret_reload_ts，否則會嘗試開新修訂並失敗。呢個同映像庫重建後、正式所用映像尚未回到庫中屬同一類已知風險。本板唔複製該 digest。唔好叫人重建映像庫。
+what: 正式服務映像仍然未回到 Artifact Registry hkparking。未將該映像重新放入之前，計劃唔好改服務映像、流量修訂，或為換密鑰而改 backend_secret_reload_ts，否則會嘗試開新修訂並失敗。呢個同映像庫重建後、正式所用映像尚未回到庫中屬同一類已知風險。本板唔複製該 digest。唔好叫人重建映像庫。2026-11-29 對齊產品官方 main 時，呢項仍然係差距；文件 PR #22 合併之後冇官方 apply，亦冇因此把映像補返入庫。
 area: Artifact Registry
 until_when: null
 links:
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md
   - EDGE_CASES.md
-revision: v1
+revision: v2
 ```
 
 ### GAP-004 有 Cloud Run 修訂曾處於 Ready=False
@@ -116,17 +88,18 @@ revision: v1
 id: Q-001
 category: 開放問題
 who: 產品倉官方文件
-what: 邊啲擷取原文欄其實唔使留，仍待之後研究。產品倉統一時冇改檔案格式。呢項尚未拍板，唔好當已決定可以刪欄。
+what: 邊啲擷取原文欄其實唔使留，仍待之後研究。產品倉統一時冇改檔案格式。2026-11-29 產品官方文件仍然寫明未確認。呢項尚未拍板，唔好當已決定可以刪欄。
 area: 攝取
 until_when: null
 links:
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
-revision: v1
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md
+  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md
+revision: v2
 ```
 
 ## 理想／未做
 
-下列係已拍板方向、但尚未建成或尚未落地嘅工作。唔好當成已經上線。
+下列係已拍板方向、但尚未建成嘅工作。唔好當成已經上線。產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，唔再列喺呢度。見 [`HARNESS.md`](HARNESS.md) 同 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
 ### IDEA-001 Discord 討論入口
 
@@ -174,34 +147,4 @@ links:
   - MASTER_DESIGN.md
   - DEC-005
 revision: v2
-```
-
-### IDEA-004 產品倉 CI workflow 落地
-
-```memory-item
-id: IDEA-004
-category: 理想／未做
-who: 產品倉官方文件
-what: 產品倉已有第一版 CI／CD 設計（按改動範圍跑 Flutter／pytest／只讀 terraform plan，唔 apply），但 CI workflow 尚未落地，唔好宣稱而家已經自動跑緊。main 保護同 gcp-apply 環境要產品倉擁有者先設定，先至可以加正式 apply 路徑。
-area: CI/CD
-until_when: null
-links:
-  - https://github.com/YeeHimChow-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
-  - MASTER_DESIGN.md
-revision: v1
-```
-
-### IDEA-005 本檢測倉分支保護生效
-
-```memory-item
-id: IDEA-005
-category: 理想／未做
-who: 設計確認
-what: 已拍板文件應經 pull request 同 CODEOWNERS 審查先合併。CODEOWNERS 已先寫入本倉，但分支保護要本倉擁有者稍後設定先至變成硬閘。
-area: 官方記憶
-until_when: null
-links:
-  - CODEOWNERS
-  - HARNESS.md
-revision: v1
 ```
