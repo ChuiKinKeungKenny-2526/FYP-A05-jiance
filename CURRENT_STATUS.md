@@ -99,38 +99,22 @@ revision: v2
 
 ## 理想／未做
 
-下列係已拍板方向、但尚未建成嘅工作。唔好當成已經上線。產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，唔再列喺呢度。見 [`HARNESS.md`](HARNESS.md) 同 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
+下列係已拍板方向、但尚未建成嘅工作。唔好當成已經上線。產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，唔再列喺呢度。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線 Cloud Run 服務 `parking-review-bot` 已經運行，亦唔再列喺呢度。該服務讀本倉同公開產品倉嘅官方 Git；唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端 `total-velocity-507606-q2`。見 [`HARNESS.md`](HARNESS.md) 同 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
-### IDEA-001 Discord 討論入口
+### IDEA-001 Discord 討論入口（伺服器已有；通知尚未發送）
 
 ```memory-item
 id: IDEA-001
 category: 理想／未做
 who: 設計確認
-what: 以一個論壇為同學主入口，另加說明頻道、檢查通知、同只有確認人可睇嘅待確認通知。開帖必選五個用法標籤之一。詳見 DISCORD_USAGE.md。已設計，尚未建成。
+what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知尚未發送。產品 PR 未開論壇帖時自動開審查帖，仍然未建成。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md。
 area: Discord
 until_when: null
 links:
   - DISCORD_USAGE.md
   - MASTER_DESIGN.md
   - DEC-007
-revision: v1
-```
-
-### IDEA-002 獨立雲端審查專案（Project B）同第一線 AI
-
-```memory-item
-id: IDEA-002
-category: 理想／未做
-who: 設計確認
-what: 稍後由指定確認人另行開立獨立雲端專案，運行第一線審查 AI。只審查產品同維護本倉手續，唔寫入產品 App 雲端。尚未開立，亦尚未充值。
-area: 審查流程
-until_when: null
-links:
-  - MASTER_DESIGN.md
-  - DEC-004
-  - DEC-009
-revision: v1
+revision: v2
 ```
 
 ### IDEA-003 收集同確認動作面
