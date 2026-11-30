@@ -12,6 +12,7 @@ required_files:
   - DECISIONS.md
   - HARNESS.md
   - DISCORD_USAGE.md
+  - REPLY_REFS.md
   - scripts/check_memory_schema.py
   - CODEOWNERS
 ```
@@ -36,6 +37,7 @@ required_files:
 | 審查、確認、程式閘口同暫行指引 | [`HARNESS.md`](HARNESS.md) |
 | Discord 頻道同標籤（伺服器、論壇同五個標籤已有；通知尚未發送） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
 | 已拍板文件確認人名單 | [`CODEOWNERS`](CODEOWNERS) |
+| 回覆引用索引（編號、短寫法還原頁面、暫行限制複製段） | [`REPLY_REFS.md`](REPLY_REFS.md) |
 
 產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
 
