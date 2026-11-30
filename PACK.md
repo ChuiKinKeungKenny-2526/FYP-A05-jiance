@@ -1,8 +1,8 @@
 # 精煉包
 
 ```pack-meta
-pack_version: PACK-v1.3
-issued_on: "2026-11-29"
+pack_version: PACK-v1.4
+issued_on: "2026-11-30"
 required_files:
   - README.md
   - PACK.md
@@ -18,7 +18,7 @@ required_files:
 
 呢份係**短地圖加硬規則**，唔係官方設計全文。做嘢前先讀完，再按需要打開下面嘅正文。
 
-**現行版本：PACK-v1.3**（2026-11-29）  
+**現行版本：PACK-v1.4**（2026-11-30）  
 若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
 
 - 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
@@ -34,12 +34,12 @@ required_files:
 | 而家有冇待確認、Demo 暫用、已知差距 | [`CURRENT_STATUS.md`](CURRENT_STATUS.md)（每次做嘢前必睇） |
 | 已駁回、已被取代嘅決定 | [`DECISIONS.md`](DECISIONS.md) |
 | 審查、確認、程式閘口同暫行指引 | [`HARNESS.md`](HARNESS.md) |
-| Discord 頻道同標籤（已設計、未建成） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
+| Discord 頻道同標籤（伺服器、論壇同五個標籤已有；通知尚未發送） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
 | 已拍板文件審查名單 | [`CODEOWNERS`](CODEOWNERS) |
 
 產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
 
-擷取窗口、`raw/` 生命週期、產品 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地；現況板唔再把佢哋列做差距或未做。把程式推上 GitHub 仍然唔會自動 apply。正式服務映像未回到 `hkparking`、原文欄精簡、Discord／Project B／收集確認面仍然未完成。見 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。
+擷取窗口、`raw/` 生命週期、產品 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地；現況板唔再把佢哋列做差距或未做。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線服務 `parking-review-bot` 已經運行，亦唔再列做未做。該服務讀本倉同公開產品倉官方 Git，唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端。把程式推上 GitHub 仍然唔會自動 apply。正式服務映像未回到 `hkparking`、原文欄精簡、Discord 檢查／待確認通知、自動開審查帖、同收集確認面仍然未完成。見 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。
 
 ## 硬規則（必須寫喺精煉包入面，唔好只靠另開長文）
 
@@ -49,6 +49,6 @@ required_files:
 4. **Proposed ≠ 已拍板。** 建議、可行性、同學編程 AI 嘅計劃、尚未確認嘅暫行指引，一律不是已拍板。
 5. 若精煉包版本過期，先更新再做判斷。
 
-補充（同樣有效）：未來嘅雲端審查 AI 唔可以自行確認，亦唔可以寫入已拍板正文。本系統唔寫入產品 App 嘅 Google Cloud 專案，亦唔自動 `terraform apply`。
+補充（同樣有效）：雲端第一線唔可以自行確認，亦唔可以寫入已拍板正文。本系統唔寫入產品 App 嘅 Google Cloud 專案，亦唔自動 `terraform apply`。
 
 普通產品改動（介面、測試、實作已拍板設計、已標明而且唔觸及正式雲端嘅 Demo）可以在產品 CI 通過後合併進產品 `main`。若官方記憶尚未對齊，現況板必須用 `ALIGN-###` 留下「代碼已入、記憶未確認」，唔可以無聲消失。純測試，或細改動而且已經同已拍板記憶完全對齊，唔使另開 `ALIGN-###`。已入產品 `main` 嘅 Demo 暫用，記作 `DEMO-###`，唔好改用 ALIGN。若普通同高風險拆不開，只准喺分支準備，唔好話可以先入產品 `main`。
