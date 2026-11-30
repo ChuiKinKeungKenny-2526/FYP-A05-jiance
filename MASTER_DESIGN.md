@@ -122,7 +122,7 @@ Demo 暫用必須寫「用到幾時」。過期之後，收集時要再出現，
 
 - 產品倉 CI 路徑（按改動範圍檢查、只讀 `terraform plan`、唔 apply）已經喺產品 `main`。設計同而家嘅範圍見產品倉 `docs/CICD_DESIGN.md`。本倉唔複製該 workflow。
 - 產品倉 `main` 保護同 GitHub Environment `gcp-apply` 以產品倉 `docs/OFFICIAL_STATUS.md` 為準。本倉唔改產品倉保護。
-- 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間）。必須 1 次批准審查、`require_code_owner_reviews` 係 true、`dismiss_stale_reviews` 係 true、`enforce_admins` 係 true；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；`allow_force_pushes` 係 false、`allow_deletions` 係 false。見 [`HARNESS.md`](HARNESS.md) 第 7 節同 [`CODEOWNERS`](CODEOWNERS)。
+- 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間），並於 2026-11-30 調整審查要求。必須經 pull request 先入 `main`；`required_approving_review_count` 係 0（唔要求 GitHub 批准審查）、`require_code_owner_reviews` 係 false、`dismiss_stale_reviews` 係 true、`enforce_admins` 係 true；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；`allow_force_pushes` 係 false、`allow_deletions` 係 false。確認仍然係指定確認人睇過該 PR，並明確批准合併之後先合併。見 [`HARNESS.md`](HARNESS.md) 第 7 節同 [`CODEOWNERS`](CODEOWNERS)。
 - 獨立審查專案 `fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）已經開立。第一線 Cloud Run 服務 `parking-review-bot` 正在運行，讀本倉同公開產品倉嘅官方 Git。佢唔可以確認，唔可以寫已拍板正文，亦冇寫入產品 App 專案嘅權限。Discord 伺服器「泊車副駕 官方」已經存在；論壇同五個用法標籤已有，第一線可以回覆呢五種用法。#檢查通知同 #待確認通知尚未發送。
 
 **仍然係已知差距或未確認（唔好當成已經完結）：**
@@ -164,4 +164,4 @@ Discord 伺服器「泊車副駕 官方」、論壇同五個用法標籤已經�
 
 產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，見第 9 節。唔再列做未實作。
 
-在確認掣／動作面建成之前，官方記憶**唔會凍結**。而家正式確認或更新已拍板文件嘅有效做法，係喺本檢測倉開 pull request，跑 `python3 scripts/check_memory_schema.py` 並必須通過，再由指定確認人審查後合併。呢個同之後嘅確認閘口係同一道閘，只係暫時用 GitHub PR 做動作面。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。討論可以喺其他地方進行，但未確認內容唔入已拍板。
+在確認掣／動作面建成之前，官方記憶**唔會凍結**。而家正式確認或更新已拍板文件嘅有效做法，係喺本檢測倉開 pull request，跑 `python3 scripts/check_memory_schema.py` 並必須通過，再由指定確認人睇過該 PR，並明確批准合併之後先合併。GitHub 唔要求批准審查，亦唔要求 CODEOWNERS 審查。呢個同之後嘅確認閘口係同一道閘，只係暫時用 GitHub PR 做動作面。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。討論可以喺其他地方進行，但未確認內容唔入已拍板。

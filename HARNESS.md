@@ -56,7 +56,7 @@
 
 確認只有兩個邏輯入口，共用允許名單、同一指紋同審計紀錄：（甲）顧問對話入面嘅「收集」流程；（乙）只有擁有者可用嘅後備動作面（可用私人頻道掣或細確認頁來實作，兩者係同一後備入口嘅實作選擇，唔係第三個入口）。
 
-確認掣／動作面尚未建成期間，官方記憶**唔會凍結**。而家正式確認或更新已拍板文件嘅有效做法，係喺本檢測倉開 pull request，跑 `python3 scripts/check_memory_schema.py` 並必須通過，再由指定確認人審查後合併。呢個同之後嘅確認閘口係同一道閘，只係暫時用 GitHub PR 做動作面。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。
+確認掣／動作面尚未建成期間，官方記憶**唔會凍結**。而家正式確認或更新已拍板文件嘅有效做法，係喺本檢測倉開 pull request，跑 `python3 scripts/check_memory_schema.py` 並必須通過，再由指定確認人睇過該 PR，並明確批准合併之後先合併。GitHub 唔要求批准審查，亦唔要求 CODEOWNERS 審查。呢個同之後嘅確認閘口係同一道閘，只係暫時用 GitHub PR 做動作面。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。
 
 ## 5. 暫行指引格式
 
@@ -91,15 +91,17 @@
 
 ## 7. 已拍板文件保護（本倉 main 已經開啟）
 
-[`CODEOWNERS`](CODEOWNERS) 列出已拍板正文嘅審查名單。本倉擁有者已於 2026-11-29 約 21:52（香港時間）開啟本倉 `main` 嘅經典分支保護。當時核對到嘅設定：
+[`CODEOWNERS`](CODEOWNERS) 列出已拍板正文的指定確認人。本倉擁有者已於 2026-11-29 約 21:52（香港時間）開啟本倉 `main` 嘅經典分支保護，並於 2026-11-30 按現行確認做法調整審查要求。而家核對到嘅設定：
 
-- 必須經 pull request 審查：`required_approving_review_count` 係 1
-- `require_code_owner_reviews` 係 true（已拍板檔要經 CODEOWNERS 審查）
+- 必須經 pull request 先入 `main`：`required_pull_request_reviews` 已開啟；`required_approving_review_count` 係 0（唔要求 GitHub 批准審查）
+- `require_code_owner_reviews` 係 false（CODEOWNERS 仍然列出確認人，但唔再作為 GitHub 合併閘口）
 - `dismiss_stale_reviews` 係 true
 - `enforce_admins` 係 true
 - 冇必需要求嘅狀態檢查。本倉冇 GitHub Actions workflow；格式檢查仍然喺本地跑 `python3 scripts/check_memory_schema.py`。唔好為咗呢條檢查而喺本倉加 workflow
 - `allow_force_pushes` 係 false
 - `allow_deletions` 係 false
+
+原因：本倉目前只有一位指定確認人，官方記憶 PR 亦用同一 GitHub 帳號開出；GitHub 唔准作者批准自己嘅 PR，若要求 1 次批准審查或 CODEOWNERS 審查，確認人睇完亦合併唔到。確認閘口仍然係指定確認人睇過該 PR，並明確批准合併該 PR 之後先合併。助手或第一線唔可以自行確認。喺 Discord 或討論入面打「確認」、或者貼反應，仍然唔算確認。
 
 其他仍然有效嘅約定：
 
@@ -107,7 +109,7 @@
 - 機械人若有寫入權，只限現況板待確認／狀態（`CURRENT_STATUS.md` 有意唔列入 CODEOWNERS）
 - `PACK.md` 硬規則必須受保護；若日後只需要更新版本戳，應用窄權限或開 pull request，唔好整份檔都唔保護
 
-呢項已經生效。產品倉嘅分支保護以產品倉官方文件為準，本倉唔改產品倉保護。
+呢項已經生效。產品倉嘅分支保護以產品倉官方文件為準，本倉唔改產品倉保護。若日後有第二位寫入者，先再考慮加返必須批准審查或 CODEOWNERS 審查。
 
 ## 8. 格式檢查（而家就可以跑）
 

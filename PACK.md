@@ -1,7 +1,7 @@
 # 精煉包
 
 ```pack-meta
-pack_version: PACK-v1.4
+pack_version: PACK-v1.5
 issued_on: "2026-11-30"
 required_files:
   - README.md
@@ -18,7 +18,7 @@ required_files:
 
 呢份係**短地圖加硬規則**，唔係官方設計全文。做嘢前先讀完，再按需要打開下面嘅正文。
 
-**現行版本：PACK-v1.4**（2026-11-30）  
+**現行版本：PACK-v1.5**（2026-11-30）  
 若你手上嘅精煉包唔係呢個版本，**先更新再繼續**。
 
 - 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
@@ -35,7 +35,7 @@ required_files:
 | 已駁回、已被取代嘅決定 | [`DECISIONS.md`](DECISIONS.md) |
 | 審查、確認、程式閘口同暫行指引 | [`HARNESS.md`](HARNESS.md) |
 | Discord 頻道同標籤（伺服器、論壇同五個標籤已有；通知尚未發送） | [`DISCORD_USAGE.md`](DISCORD_USAGE.md) |
-| 已拍板文件審查名單 | [`CODEOWNERS`](CODEOWNERS) |
+| 已拍板文件確認人名單 | [`CODEOWNERS`](CODEOWNERS) |
 
 產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
 
