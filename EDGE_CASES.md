@@ -30,7 +30,7 @@
 - 夜間 01:00–06:00：每 60 分鐘
 - 其餘時間：每 15 分鐘，而且唔包括上面繁忙同夜間嗰啲時刻
 
-原有工作名 `parking-data-ingest` 同 `parking-data-ingest-overnight` 保留。2026-11-29 20:22（香港時間）官方 apply [46261781438](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46261781438)（產品 `main` `02ace77`）係 13 項新增、2 個排程更新、0 項銷毀。線上有 15 個 ENABLED 嘅 `parking-data-ingest*` Cloud Scheduler 工作。其後 2026-11-29 21:23:56（香港時間）官方 apply [46267081130](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46267081130) 對 13 個工作做咗原位 `retry_count=0` 更新，冇銷毀。對齊用嘅產品 `main` 尖端係 2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）；該次合併之後冇官方 apply。
+原有工作名 `parking-data-ingest` 同 `parking-data-ingest-overnight` 保留。2026-11-29 20:22（香港時間）官方 apply [46261781438](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46261781438)（產品 `main` `02ace77`）係 13 項新增、2 個排程更新、0 項銷毀。線上有 15 個 ENABLED 嘅 `parking-data-ingest*` Cloud Scheduler 工作。其後 2026-11-29 21:23:56（香港時間）官方 apply [46267081130](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/runs/46267081130) 對 13 個工作做咗原位 `retry_count=0` 更新，冇銷毀。2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）只係當時嘅尖端。而家對齊係 2026-12-01 19:56（香港時間）`57bc16244555561ba8ebf19d644b3094cd05778c`（產品 PR #30）。PR #22 之後有官方 apply，唔好再寫「該次合併之後冇官方 apply」。見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
 來源：[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[產品倉 `docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。邊界分鐘嘅例子以呢兩份為準，本倉唔另寫第二份排程表。
 
@@ -48,11 +48,11 @@
 
 ## Artifact Registry 同正式映像
 
-產品倉 CI／CD 設計寫明：後端服務映像用已釘嘅現況 digest；**未將該映像重新放入 Artifact Registry 之前**，唔好喺計劃入面改服務映像、流量修訂，或者為咗換密鑰而改 `backend_secret_reload_ts`，否則計劃會嘗試開新修訂並失敗。計劃若要銷毀或重建 `hkparking` 映像庫，CI 亦應直接失敗。
+**唔好叫人重建 `hkparking`。** 計劃若要銷毀或重建映像庫，產品 CI 應直接失敗。呢類改動屬高風險，要確認後先入產品 `main`，更唔可以未確認就 apply。
 
-呢個同「映像庫已經重建、但正式服務所用映像尚未回到庫入面」屬同一類已知風險。2026-11-29 對齊產品官方 `main` 時，呢項仍然係差距。本倉**唔複製、唔更新**產品倉入面嘅映像釘值。要核對現行釘值，去產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
+映像係咪已經喺庫入面、而家跑緊邊個修訂、流量百分比，本倉唔複製，亦唔寫成已核實嘅當下事實。去產品倉 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md) 同本倉現況板。唔好把 2026-11-29「映像尚未回到庫、文件 PR #22 之後冇官方 apply」當成而家嘅事實。公開 Actions 其後有成功官方 apply；2026-11-30 嗰兩次係歷史滾動，見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
-**唔好叫人重建映像庫來「修」呢項。** 呢類改動屬高風險，要確認後先入產品 `main`，更唔可以未確認就 apply。
+而家換官方 server 映像嘅快樂路徑係：人手 build 並 push 入已經存在嘅庫，然後一張 pin-only pull request，再一次官方 apply。夾雜 traffic、旋鈕或 `LATEST` 仍然失敗關閉。細節見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md) 第 9 節同產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。
 
 ## Cloud Run 修訂處於非 Ready
 

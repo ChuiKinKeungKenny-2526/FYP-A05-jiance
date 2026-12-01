@@ -9,7 +9,7 @@
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
 - 同學唔使登入都可以讀呢個公開倉庫
 
-產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。對齊產品官方 `main` 至 2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22）；該次合併之後冇官方 apply。
+產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。對齊產品官方 `main` 至 2026-12-01 19:56（香港時間）`57bc16244555561ba8ebf19d644b3094cd05778c`（產品 PR #30）。即時修訂名、digest、流量百分比唔寫喺本倉。快樂路徑同 2026-11-30 歷史 apply 見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
 ## 點用精煉包
 
@@ -51,14 +51,15 @@ python3 scripts/check_memory_schema.py
 
 以下已經設計，但**尚未建成**，唔好當成已經上線：
 
-- Discord 嘅 #檢查通知同 #待確認通知尚未發送；產品 PR 未開論壇帖時自動開審查帖仍然未建成。同學尚未獲通知開始使用
+- Discord 嘅 #檢查通知同 #待確認通知尚未發送。CI 自動解釋、自動 @、夜間品質審查、第一線重調未上線。同學尚未獲通知開始使用
 - 指定確認人嘅「收集／確認」動作面
 
 以下**已經落地**，唔好再寫成未做：
 
-- 產品倉 CI 路徑，同官方 `apply.yml` 加 GitHub Environment `gcp-apply`，已經喺產品 `main`。正式 apply 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 `gcp-apply` 批准。把程式推上 GitHub **仍然唔會**自動 apply。見產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
+- 產品倉 CI 路徑，同官方 `apply.yml` 加 GitHub Environment `gcp-apply`，已經喺產品 `main`。正式 apply 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 `gcp-apply` 批准。把程式推上 GitHub **仍然唔會**自動 apply。換映像嘅快樂路徑係一張 pin-only pull request 加一次 apply：等到 Ready 先切 100% 同現有 0% `cand`，記錄 pull request 唔好再 apply。唔好再把兩次人手 apply 寫成現行設計。見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md) 同產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。
+- 產品倉 `main` 要追上最新先可以合併。指定確認人於 2026-12-01 親眼確認 Settings「Require branches to be up to date before merging」已經開啟；本倉冇用 API 核對 `strict`。落後 `main` 就唔好另開 pull request。見 [`HARNESS.md`](HARNESS.md) 第 9 節。呢項唔守護官方 apply。
 - 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間），並於 2026-11-30 調整審查要求。必須經 pull request 先入 `main`；`required_approving_review_count` 係 0（唔要求 GitHub 批准審查）、唔要求 CODEOWNERS 審查、陳舊審查會作廢、管理員都要守規則；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；唔准強推、唔准刪分支。確認仍然係指定確認人睇過該 PR，並明確批准合併之後先合併。見 [`HARNESS.md`](HARNESS.md) 第 7 節。
-- 獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）已經開立。第一線 Cloud Run 服務 `parking-review-bot` 正在運行：讀本倉同公開產品倉嘅官方 Git；唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端 `total-velocity-507606-q2`。第一期自動審查產品 PR 尚未建成。
+- 獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）已經開立。第一線 Cloud Run 服務 `parking-review-bot` 正在運行：讀本倉同公開產品倉嘅官方 Git；唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端 `total-velocity-507606-q2`。對住產品 `main`、可以審查嘅人類 fork 或 pull request，自動開「請審查、準備入 main」已經運行（草稿要等；Dependabot 同其他機械人唔開）。
 - Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已有，第一線已經接上，可以回覆呢五種用法。檢查通知同待確認通知尚未發送。
 
 產品倉把程式推上 GitHub **唔會**自動改產品雲端。本倉亦唔會加入產品用嘅 `apply.yml`，亦唔會對產品雲端做 `terraform apply`。本倉唔加 GitHub Actions workflow，亦唔改產品倉分支保護。

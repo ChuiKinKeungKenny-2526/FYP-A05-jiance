@@ -24,7 +24,7 @@ required_files:
 
 - 本倉（官方記憶）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 - 產品倉（唔係本倉）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05
-- 對齊產品官方 `main`：2026-11-29 21:41:20（香港時間）`ea9a7d6ae61a7e86b09740e6e62b739f5279ba92`（文件 PR #22 合併）。該次合併之後冇官方 apply。
+- 對齊產品官方 `main`：2026-12-01 19:56（香港時間）`57bc16244555561ba8ebf19d644b3094cd05778c`（產品 PR #30 合併）。即時修訂名、digest、流量百分比唔寫喺本倉。快樂路徑同 2026-11-30 歷史 apply 見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
 ## 去邊度睇
 
@@ -41,7 +41,11 @@ required_files:
 
 產品細節以產品倉官方文件為準，尤其是 [`UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線。
 
-擷取窗口、`raw/` 生命週期、產品 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地；現況板唔再把佢哋列做差距或未做。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線服務 `parking-review-bot` 已經運行，亦唔再列做未做。該服務讀本倉同公開產品倉官方 Git，唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端。把程式推上 GitHub 仍然唔會自動 apply。正式服務映像未回到 `hkparking`、原文欄精簡、Discord 檢查／待確認通知、自動開審查帖、同收集確認面仍然未完成。見 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。
+擷取窗口、`raw/` 生命週期、產品 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地；現況板唔再把佢哋列做差距或未做。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線服務 `parking-review-bot` 已經運行，亦唔再列做未做。該服務讀本倉同公開產品倉官方 Git，唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端。把程式推上 GitHub 仍然唔會自動 apply。原文欄精簡、Discord 檢查／待確認通知、同收集確認面仍然未完成。對住產品 `main`、可以審查嘅人類 fork 或 pull request，自動開「請審查、準備入 main」已經運行（草稿要等；Dependabot 同其他機械人唔開）。CI 自動解釋、自動 @、夜間品質審查、第一線重調未上線，唔好寫成已經運行。見 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。
+
+官方換映像嘅快樂路徑（產品 PR #30 起）係一張 pin-only 產品 pull request，加一次官方 [apply.yml](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/workflows/apply.yml)：只可以 `workflow_dispatch`、分支 `main`、confirm 正好 `APPLY`、Environment `gcp-apply`。官方 workflow 唔 build、唔 push `hkparking` 映像；人手先 build 並 push 入已經存在嘅庫。同一次 run 開新 revision，等到 Ready（約 180 秒），再把 100% 同現有 0% `cand` 切去該具名 revision，然後先開記錄 pull request 寫 `backend_traffic_revision`。流量已經切咗，記錄 pull request 唔好再 apply。Ready 一直唔出現，流量留喺之前嘅 revision，唔開記錄 pull request。合併入 `main` 仍然唔會自動 apply。人手 pull request 要隔離：CI 仍然會令 pin 同 traffic 夾雜、旋鈕夾雜、同 `LATEST` 失敗關閉。Knob-only 同 traffic-revision-only 仍然喺，用嚟處理舊單或回滾，唔會自動切流量。唔好再把「兩次人手 apply／再開一張只改 traffic 嘅 pull request」寫成現行設計；2026-11-30 嗰次滾動只係歷史，見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
+
+產品倉 `main` 要追上最新先可以合併。指定確認人於 2026-12-01 親眼確認 Settings「Require branches to be up to date before merging」已經開啟；本倉冇用 API 核對 `strict`。呢項唔阻止開 pull request。GitHub 因為分支落後而擋住合併時，唔好另開新 pull request，要喺同一張更新。詳見 [`HARNESS.md`](HARNESS.md) 第 9 節。呢項唔守護官方 apply。
 
 ## 硬規則（必須寫喺精煉包入面，唔好只靠另開長文）
 

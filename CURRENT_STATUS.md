@@ -50,21 +50,7 @@ Demo 同 ALIGN 唔好混用：已入產品 `main`、而且係 Demo 暫用嘅，�
 
 擷取排程同 `raw/` 生命週期已經按產品官方文件落地，唔再列喺呢度。見 [`EDGE_CASES.md`](EDGE_CASES.md)、[產品倉 `docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md) 同 [產品倉 `docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
 
-### GAP-003 正式服務映像尚未回到 Artifact Registry hkparking
-
-```memory-item
-id: GAP-003
-category: 已知差距
-who: 產品倉官方文件
-what: 正式服務映像仍然未回到 Artifact Registry hkparking。未將該映像重新放入之前，計劃唔好改服務映像、流量修訂，或為換密鑰而改 backend_secret_reload_ts，否則會嘗試開新修訂並失敗。呢個同映像庫重建後、正式所用映像尚未回到庫中屬同一類已知風險。本板唔複製該 digest。唔好叫人重建映像庫。2026-11-29 對齊產品官方 main 時，呢項仍然係差距；文件 PR #22 合併之後冇官方 apply，亦冇因此把映像補返入庫。
-area: Artifact Registry
-until_when: null
-links:
-  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md
-  - https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md
-  - EDGE_CASES.md
-revision: v2
-```
+先前嘅 GAP-003（正式服務映像尚未回到 `hkparking`，並寫產品文件 PR #22 合併之後冇官方 apply）已經撤出。嗰句唔再係現況。本板仍然唔寫 live 修訂名、digest 或流量百分比；呢類問題去產品倉 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。唔好叫人重建映像庫。官方換映像行 [`MASTER_DESIGN.md`](MASTER_DESIGN.md) 嘅 pin-only 快樂路徑。
 
 ### GAP-004 有 Cloud Run 修訂曾處於 Ready=False
 
@@ -107,14 +93,14 @@ revision: v2
 id: IDEA-001
 category: 理想／未做
 who: 設計確認
-what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知尚未發送。產品 PR 未開論壇帖時自動開審查帖，仍然未建成。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md。
+what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知尚未發送。對住產品 main、已經可以審查嘅人類 fork 或 pull request（草稿要等；Dependabot 同其他機械人唔開），若未有論壇帖，會自動開「請審查、準備入 main」。CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線，唔好寫成已經運行。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md。
 area: Discord
 until_when: null
 links:
   - DISCORD_USAGE.md
   - MASTER_DESIGN.md
   - DEC-007
-revision: v2
+revision: v3
 ```
 
 ### IDEA-003 收集同確認動作面
