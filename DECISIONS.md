@@ -65,10 +65,10 @@ id: DEC-004
 status: 已拍板
 title: 雲端第一線 AI 每次必讀當下 Git；不可確認或寫入已拍板
 date: "2026-11-28"
-revision: v2
+revision: v3
 supersedes: []
 superseded_by: null
-summary: Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。第一期自動審查產品 PR，同未開論壇帖時自動開審查帖，仍然未建成。
+summary: Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。對住產品 main、可以審查嘅人類 fork 或 pull request，若未有論壇帖，會自動開「請審查、準備入 main」（草稿要等；Dependabot 同其他機械人唔開）。CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線。
 links:
   - MASTER_DESIGN.md
   - HARNESS.md
@@ -114,10 +114,10 @@ id: DEC-007
 status: 已拍板
 title: 同學只有五種用法；同一單改動跟同一討論，必要時改標籤
 date: "2026-11-28"
-revision: v2
+revision: v3
 supersedes: []
 superseded_by: null
-summary: 用法為：查詢／齋討論；可行性初探（未推代碼，唔入待確認）；提交改動建議；請審查、準備入 main；解釋檢查失敗。收集／確認唔屬同學用法。同一單改動由傾到貼 PR 都留喺同一討論，必要時改標籤。另開討論只適用於另一件事。Discord 伺服器「泊車副駕 官方」、論壇同五個用法標籤已經有，第一線可以回覆呢五種用法。#檢查通知同 #待確認通知尚未發送。同學尚未獲通知開始使用。
+summary: 用法為：查詢／齋討論；可行性初探（未推代碼，唔入待確認）；提交改動建議；請審查、準備入 main；解釋檢查失敗。收集／確認唔屬同學用法。同一單改動由傾到貼 PR 都留喺同一討論，必要時改標籤。另開討論只適用於另一件事。Discord 伺服器「泊車副駕 官方」、論壇同五個用法標籤已經有，第一線可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用。同學尚未獲通知開始使用。
 links:
   - DISCORD_USAGE.md
   - MASTER_DESIGN.md
