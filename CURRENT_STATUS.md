@@ -87,20 +87,20 @@ revision: v2
 
 下列係已拍板方向、但尚未建成嘅工作。唔好當成已經上線。產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，唔再列喺呢度。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線 Cloud Run 服務 `parking-review-bot` 已經運行，亦唔再列喺呢度。該服務讀本倉同公開產品倉嘅官方 Git；唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端 `total-velocity-507606-q2`。見 [`HARNESS.md`](HARNESS.md) 同 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
-### IDEA-001 Discord 討論入口（伺服器已有；通知尚未發送）
+### IDEA-001 Discord 討論入口（伺服器已有；兩個通知頻道已經在用）
 
 ```memory-item
 id: IDEA-001
 category: 理想／未做
 who: 設計確認
-what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知尚未發送。對住產品 main、已經可以審查嘅人類 fork 或 pull request（草稿要等；Dependabot 同其他機械人唔開），若未有論壇帖，會自動開「請審查、準備入 main」。CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線，唔好寫成已經運行。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md。
+what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用。#檢查通知放短通知，包括討論串已經寫低模型補充，唔會自動貼 CI 結果。#待確認通知係真風險等官方確認時通知指定確認人。官方確認仍然只係檢測倉 pull request；Emoji、「確認」或 OK 唔算確認。對住產品 main、已經可以審查嘅人類 fork 或 pull request（草稿要等；Dependabot 同其他機械人唔開），若未有論壇帖，會自動開「請審查、準備入 main」。CI 自動解釋、自動 @、自動開解釋帖、夜間品質審查、第一線重調都未上線，唔好寫成已經運行。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md。
 area: Discord
 until_when: null
 links:
   - DISCORD_USAGE.md
   - MASTER_DESIGN.md
   - DEC-007
-revision: v3
+revision: v4
 ```
 
 ### IDEA-003 收集同確認動作面

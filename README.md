@@ -32,7 +32,7 @@
 | [`CURRENT_STATUS.md`](CURRENT_STATUS.md) | 現況板：待確認、Demo 暫用、已知差距等 |
 | [`DECISIONS.md`](DECISIONS.md) | 可搜尋決策紀錄（已拍板、已駁回、已取代） |
 | [`HARNESS.md`](HARNESS.md) | 審查同確認手續：程式閘口 vs AI 判斷 |
-| [`DISCORD_USAGE.md`](DISCORD_USAGE.md) | Discord 用法（伺服器、論壇同五個標籤已有；通知尚未發送） |
+| [`DISCORD_USAGE.md`](DISCORD_USAGE.md) | Discord 用法（伺服器、論壇、五個標籤已有；#檢查通知同 #待確認通知已經存在並在用） |
 | [`scripts/check_memory_schema.py`](scripts/check_memory_schema.py) | 唔經模型嘅格式檢查 |
 | [`CODEOWNERS`](CODEOWNERS) | 已拍板文件嘅審查名單 |
 
@@ -51,7 +51,7 @@ python3 scripts/check_memory_schema.py
 
 以下已經設計，但**尚未建成**，唔好當成已經上線：
 
-- Discord 嘅 #檢查通知同 #待確認通知尚未發送。CI 自動解釋、自動 @、夜間品質審查、第一線重調未上線。同學尚未獲通知開始使用
+- CI 自動解釋、自動 @、自動開解釋帖、夜間品質審查、第一線重調未上線。同學尚未獲通知開始使用
 - 指定確認人嘅「收集／確認」動作面
 
 以下**已經落地**，唔好再寫成未做：
@@ -60,7 +60,7 @@ python3 scripts/check_memory_schema.py
 - 產品倉 `main` 要追上最新先可以合併。指定確認人於 2026-12-01 親眼確認 Settings「Require branches to be up to date before merging」已經開啟；本倉冇用 API 核對 `strict`。落後 `main` 就唔好另開 pull request。見 [`HARNESS.md`](HARNESS.md) 第 9 節。呢項唔守護官方 apply。
 - 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間），並於 2026-11-30 調整審查要求。必須經 pull request 先入 `main`；`required_approving_review_count` 係 0（唔要求 GitHub 批准審查）、唔要求 CODEOWNERS 審查、陳舊審查會作廢、管理員都要守規則；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；唔准強推、唔准刪分支。確認仍然係指定確認人睇過該 PR，並明確批准合併之後先合併。見 [`HARNESS.md`](HARNESS.md) 第 7 節。
 - 獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）已經開立。第一線 Cloud Run 服務 `parking-review-bot` 正在運行：讀本倉同公開產品倉嘅官方 Git；唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端 `total-velocity-507606-q2`。對住產品 `main`、可以審查嘅人類 fork 或 pull request，自動開「請審查、準備入 main」已經運行（草稿要等；Dependabot 同其他機械人唔開）。
-- Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已有，第一線已經接上，可以回覆呢五種用法。檢查通知同待確認通知尚未發送。
+- Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用。
 
 產品倉把程式推上 GitHub **唔會**自動改產品雲端。本倉亦唔會加入產品用嘅 `apply.yml`，亦唔會對產品雲端做 `terraform apply`。本倉唔加 GitHub Actions workflow，亦唔改產品倉分支保護。
 
