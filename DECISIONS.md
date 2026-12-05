@@ -4,7 +4,7 @@
 
 規則：
 
-- 已拍板正文唔可以靜默改寫。要改結論，就新增一條紀錄，並把舊紀錄改為「已取代」，互相填上 `supersedes`／`superseded_by`。
+- 已拍板結論要改時，喺同一編號更新正文並遞增 revision，以最新修訂為準；舊結論留喺 Git 歷史。唔可以靜默改寫而不換修訂。除非整條決定被推翻、唔再沿用嗰個編號，先至開新 DEC，並把舊紀錄改為「已取代」，互相填上 `supersedes`／`superseded_by`。
 - 已駁回唔長期放喺現況板；除非駁回後仲有代碼要改返。
 - 確認必須綁死該建議版本。本檔第一版記錄嘅係治理層已拍板決定，尚未有同學提交並獲確認嘅單項建議指紋。
 
@@ -41,21 +41,22 @@ links:
   - MASTER_DESIGN.md
 ```
 
-### DEC-003 普通改動可先入產品 main；高風險必須先確認
+### DEC-003 普通改動可先入產品 main；高風險分普通同最高
 
 ```decision-item
 id: DEC-003
 status: 已拍板
-title: 普通改動可先入產品 main 但要公開對齊；高風險必須確認後先入
-date: "2026-11-28"
-revision: v3
+title: 普通改動經前門入產品 main 並公開對齊；普通高風險可自修再過前門；最高風險先通知確認人
+date: "2026-12-05"
+revision: v4
 supersedes: []
 superseded_by: null
-summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，可在產品 CI 通過後入產品 main。若官方記憶尚未對齊，現況板必須用 ALIGN-### 留下「代碼已入、記憶未確認」，唔可以無聲消失；純測試，或細改動而且已經完全對齊，唔使另開 ALIGN-###。已入產品 main 嘅 Demo 暫用，記作 DEMO-###，唔好改用 ALIGN。高風險分類以 PACK.md 硬規則第 1 條為準，必須確認後先入產品 main。細 diff 都可以係高風險。拆不開就只准喺分支準備。
+summary: 介面、測試、實作已拍板設計、以及標明而且唔觸及正式雲端嘅 Demo，要過前門（產品 CI、追上 main、以實際改動檔做第一輪高風險檢查、之後先 AI 解釋）先入產品 main。合併掣而家仍然只強制 ci；高風險檢查同 AI 解釋係要跟嘅意圖標準，尚未全部接到合併掣。若官方記憶尚未對齊，現況板必須用 ALIGN-### 留下「代碼已入、記憶未確認」，並分清只入咗 main 未上雲、同已正式上雲但仍未對齊；唔可以無聲消失。純測試，或細改動而且已經完全對齊，唔使另開 ALIGN-###。已入產品 main 嘅 Demo 暫用，記作 DEMO-###，唔好改用 ALIGN。高風險分類以 PACK.md 硬規則第 1 條為準。普通高風險：同學自己改正改動後，PR 走返前門就可以合併，唔涉及指定確認人。最高風險：AI 已判斷並阻擋；若仍想合併，通知確認人，由確認人自己用新版本合併並通知同學，同學原 PR 唔合併。普通高風險由同學自修後再過前門，唔涉及指定確認人；只有最高風險先通知確認人。封閉名單仍然空，唔好新設。細 diff 都可以係高風險。拆不開就只准喺分支準備。淨係改 UI、唔涉及雲端改動：合併後唔使另外 official apply。
 links:
   - MASTER_DESIGN.md
   - EDGE_CASES.md
   - PACK.md
+  - HARNESS.md
 ```
 
 ### DEC-004 雲端第一線 AI 不可確認、不可寫已拍板
@@ -64,44 +65,45 @@ links:
 id: DEC-004
 status: 已拍板
 title: 雲端第一線 AI 每次必讀當下 Git；不可確認或寫入已拍板
-date: "2026-11-28"
-revision: v3
+date: "2026-12-05"
+revision: v4
 supersedes: []
 superseded_by: null
-summary: Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。對住產品 main、可以審查嘅人類 fork 或 pull request，若未有論壇帖，會自動開「請審查、準備入 main」（草稿要等；Dependabot 同其他機械人唔開）。CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線。
+summary: Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議紀錄、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶；建議紀錄只係紀錄，唔等於改咗官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。對住產品 main、可以審查嘅人類 fork 或 pull request，若未有論壇帖，會自動開 Discord「請審查、準備入 main」（草稿要等；Dependabot 同其他機械人唔開）。要跟嘅新標準：真正產品 PR 用 GitHub 留言，Discord 只用嚟討論；呢項同 CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線，唔好寫成已經運行。機械人寫現況板待確認／狀態欄嘅窄路已預留，寫入尚未上線。
 links:
   - MASTER_DESIGN.md
   - HARNESS.md
+  - CURRENT_STATUS.md
 ```
 
-### DEC-005 確認綁死建議版本指紋
+### DEC-005 確認綁死見過版本；建議兩個來源
 
 ```decision-item
 id: DEC-005
 status: 已拍板
-title: 確認綁死指定確認人見過嘅建議版本；反應同 OK 唔算確認
-date: "2026-11-28"
-revision: v1
+title: 將來確認動作仍綁死見過版本；建議兩個來源；反應同 OK 唔算確認
+date: "2026-12-05"
+revision: v2
 supersedes: []
 superseded_by: null
-summary: 確認必須綁死該份建議正文嘅指紋。對人顯示短版本號（例如 v3），完整雜湊留喺系統內核對。正文一改，舊確認作廢。兩個確認入口共用同一份允許名單同審計。Emoji 反應、讚好、一句「OK」永遠唔算確認。無自動批准、無批量確認。設計顧問唔係必要閘口；顧問不在，指定確認人可以單獨對住同一版本確認。
+summary: 建議只經兩個來源交俾指定確認人：同學直接講（唔用喺倉庫建檔提交建議），或 AI 寫「建議紀錄」檔（只係紀錄，AI 唔能改官方記憶）。確認人審閱後自己決定點改官方記憶；審閱建議本身唔更新官方記憶；確認人自己改官方記憶檔先至算更新。將來收集／確認動作面建成後，若仲有版本指紋，仍然必須綁死確認人見過嗰份正文；對人顯示短版本號，完整雜湊留喺系統內核對；正文一改，舊確認作廢。兩個確認入口共用同一份允許名單同審計。Emoji 反應、讚好、一句「OK」永遠唔算確認，亦唔算產品合併。無自動批准、無批量確認。設計顧問唔係必要閘口。
 links:
   - HARNESS.md
   - MASTER_DESIGN.md
   - PACK.md
 ```
 
-### DEC-006 已拍板以新紀錄取代，唔可靜默改寫
+### DEC-006 已拍板以同一編號最新修訂為準，唔可靜默改寫
 
 ```decision-item
 id: DEC-006
 status: 已拍板
-title: 已拍板以新紀錄取代舊紀錄；待確認狀態可就地更新
-date: "2026-11-28"
-revision: v1
+title: 已拍板喺同一編號更新並升修訂，以最新修訂為準；舊文留喺 Git；待確認狀態可就地更新
+date: "2026-12-05"
+revision: v2
 supersedes: []
 superseded_by: null
-summary: 已拍板用新紀錄取代舊紀錄，並保留可搜尋歷史，先至追到當時憑邊個決定。待確認同現況狀態可以就地更新；內容一改就要換新修訂。已駁回改入本決策檔，唔長期留喺現況板，除非仲有代碼要改返。
+summary: 已拍板結論要改時，喺同一編號更新正文並遞增 revision，以最新修訂為準；舊結論留喺 Git 歷史，唔好另外再開一條新編號只為改寫法或更新結論。唔可以靜默改寫而不換修訂。除非整條決定被推翻、唔再沿用嗰個編號，先至開新 DEC，並把舊紀錄改為「已取代」，互相填上 supersedes／superseded_by。待確認同現況狀態可以就地更新；內容一改就要換新修訂。已駁回改入本決策檔，唔長期留喺現況板，除非仲有代碼要改返。
 links:
   - CURRENT_STATUS.md
   - HARNESS.md
@@ -186,6 +188,61 @@ summary: 確認人未處理前，第一線唔可以當確認，但必須說明�
 links:
   - HARNESS.md
   - MASTER_DESIGN.md
+```
+
+### DEC-020 官方記憶只由指定確認人自己改同開 PR
+
+```decision-item
+id: DEC-020
+status: 已拍板
+title: 官方記憶檔只由指定確認人編輯；合 PR 只用於確認人自己嘅檢測倉 PR
+date: "2026-12-05"
+revision: v1
+supersedes: []
+superseded_by: null
+summary: 官方記憶檔只可以由指定確認人編輯。同學同同學編程 AI 想改，只可以通知確認人，唔可以自己開檢測倉官方記憶 pull request；他人開咗亦唔應合併。確認人自己改檔、開自己嘅 PR，格式檢查通過並睇過之後先合併。「合 PR #N」只用於確認人自己嗰張官方記憶 PR。產品 PR 永唔用「合」。Discord 或討論入面嘅確認、合 PR、反應或 OK，唔算官方記憶確認。
+links:
+  - HARNESS.md
+  - MASTER_DESIGN.md
+  - REPLY_REFS.md
+  - PACK.md
+```
+
+### DEC-021 產品 PR 前門同 GitHub 留言標準
+
+```decision-item
+id: DEC-021
+status: 已拍板
+title: 產品 PR 經前門合併；真正產品 PR 用 GitHub 留言；Discord 只討論
+date: "2026-12-05"
+revision: v1
+supersedes: []
+superseded_by: null
+summary: 產品 PR 合併前門為：CI 通過、追上 main、以實際改動檔做第一輪高風險檢查、之後 AI 解釋。高風險檢查係第一道普通合併阻擋；AI 負責解釋同升級。真正產品 PR（唔係齋討論）統一用 GitHub 留言；Discord 只用嚟討論；Discord 確認或反應唔係產品合併。產品 main 合併掣而家仍然只強制 ci；高風險檢查、AI 解釋、同改用 GitHub 留言做審查主場尚未上線，唔好寫成已經運行。合併產品 main 唔等於更新官方記憶，亦唔等於已經上雲。
+links:
+  - HARNESS.md
+  - MASTER_DESIGN.md
+  - DISCORD_USAGE.md
+  - PACK.md
+```
+
+### DEC-022 現況板記錄最新未對齊狀態；機械人窄路尚未上線
+
+```decision-item
+id: DEC-022
+status: 已拍板
+title: 現況板記錄已入 main 或已上雲但記憶未對齊；機械人只准改待確認同狀態欄
+date: "2026-12-05"
+revision: v1
+supersedes: []
+superseded_by: null
+summary: 要理解最新狀態就去現況板。ALIGN-### 必須留下「代碼已入、記憶未確認」，並分清只入咗 main 未上雲、同已正式上雲但仍未對齊；唔可以無聲消失，亦唔另開第三個地方。同學同同學編程 AI 唔可以改現況板或官方記憶。窄路：只准監測／第一線機械人更新現況板待確認同狀態欄，唔可以改已拍板正文；確認人之後會睇情況寫入已拍板並剷除重複或過時項。呢條機械人寫入權限已預留但尚未上線。官方 apply 只喺會改雲端嘅合併之後；IDE 用 dispatch-official-apply.sh 並喺 Confirmation 打準 APPLY；GUI 仍然要喺 confirm 欄打準 APPLY。意圖中嘅 IDE 自動批准 gcp-apply 尚未上線。本地 terraform apply 唔係官方。
+links:
+  - CURRENT_STATUS.md
+  - PACK.md
+  - HARNESS.md
+  - MASTER_DESIGN.md
+  - DEC-002
 ```
 
 ## 已駁回
@@ -318,4 +375,4 @@ links:
 
 ## 已取代
 
-目前空白。尚未有被新紀錄取代嘅已拍板決定。
+目前空白。只有整條已拍板決定被推翻、唔再沿用嗰個編號時，先移入呢一欄。只係更新結論或改寫法，唔開新編號，亦唔移入呢一欄。
