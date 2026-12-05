@@ -125,13 +125,13 @@ links:
 revision: v3
 ```
 
-### IDEA-004 產品合併前門、GitHub 留言、現況板窄路同 apply 方便做法（尚未上線）
+### IDEA-004 產品合併前門、GitHub 留言、現況板窄路同 apply 方便做法（部份已上線）
 
 ```memory-item
 id: IDEA-004
 category: 理想／未做
 who: 設計確認
-what: 要跟嘅新標準已寫入 HARNESS／PACK／MASTER_DESIGN，但以下實作尚未上線，唔好寫成已經運行：（1）產品 main 合併掣除 ci 以外，尚未排入高風險檢查同 AI 解釋；（2）真正產品 PR 改用 GitHub 留言做審查主場（線上第一線仍然自動開 Discord 審查帖）；（3）監測／第一線機械人實際寫入現況板待確認同狀態欄嘅窄路；（4）dispatch-official-apply.sh 更新後，已列名 gcp-apply reviewer 用已登入 gh 自動批准 gcp-apply。GUI Run workflow 仍然要喺 confirm 欄打準 APPLY；唔改 GUI 表單設計。封閉名單仍然空，唔好新設。
+what: 要跟嘅新標準已寫入 HARNESS／PACK／MASTER_DESIGN。現況要分清已上線同尚未上線，唔好寫成全部已經運行或全部未做：（1）產品 main 合併掣已經強制 ci 同 high-risk；AI 解釋（檢查名 ai-explain）尚未接到合併掣；（2）真正產品 PR 改用 GitHub 留言做審查主場（線上第一線仍然自動開 Discord 審查帖）尚未上線；（3）監測／第一線機械人實際寫入現況板待確認同狀態欄嘅窄路尚未上線；（4）dispatch-official-apply.sh 更新後，已列名 gcp-apply reviewer 用已登入 gh 自動批准 gcp-apply 尚未上線。GUI Run workflow 仍然要喺 confirm 欄打準 APPLY；唔改 GUI 表單設計。封閉名單仍然空，唔好新設。
 area: 審查流程
 until_when: null
 links:
@@ -139,5 +139,5 @@ links:
   - PACK.md
   - MASTER_DESIGN.md
   - CURRENT_STATUS.md
-revision: v1
+revision: v2
 ```

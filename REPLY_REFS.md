@@ -112,7 +112,7 @@ Discord 打「合 PR #N」、「確認」、「呢個就係確認版」、OK 或
 3. 第一輪高風險檢查 OK（實際改動檔；第一道普通合併阻擋）
 4. AI 解釋（只可以喺高風險已過之後；簡單可以短 OK）
 
-之後先至可以合併。產品 `main` 合併掣而家仍然只強制 `ci`；其餘尚未接到合併掣，唔好寫成已經由 GitHub 硬擋。真正產品 PR 用 GitHub 留言；Discord 只討論（GitHub 留言主場尚未上線）。
+之後先至可以合併。產品 `main` 合併掣而家強制 `ci` 同 `high-risk`；AI 解釋尚未接到合併掣，唔好寫成已經由 GitHub 硬擋。真正產品 PR 用 GitHub 留言；Discord 只討論（GitHub 留言主場尚未上線）。
 
 ## 官方 apply v1
 
