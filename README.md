@@ -53,14 +53,13 @@ python3 scripts/check_memory_schema.py
 
 - CI 自動解釋、自動 @、自動開解釋帖、夜間品質審查、第一線重調未上線。同學尚未獲通知開始使用
 - 真正產品 PR 改用 GitHub 留言做審查主場（線上第一線仍然自動開 Discord 審查帖）
-- 產品 `main` 合併掣尚未接入 AI 解釋（檢查名 `ai-explain` 已入產品 `main`，但未成為 required status check）
 - 監測／第一線機械人實際寫入現況板待確認同狀態欄嘅窄路
 - `dispatch-official-apply.sh` 更新後自動批准 `gcp-apply`（意圖中；尚未上線）
 - 指定確認人嘅「收集／確認」動作面
 
 以下**已經落地**，唔好再寫成未做：
 
-- 產品倉獨立高風險檢查 `high-risk` 已經接到產品 `main` 合併掣，同 `ci` 一齊強制（2026-12-05 再核對）。
+- 產品倉獨立高風險檢查 `high-risk`，同獨立檢查 `ai-explain`，已經接到產品 `main` 合併掣，同 `ci` 一齊強制（2026-12-05 再核對）。
 - 產品倉 CI 路徑，同官方 `apply.yml` 加 GitHub Environment `gcp-apply`，已經喺產品 `main`。正式 apply 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 `gcp-apply` 批准。IDE：`bash scripts/dispatch-official-apply.sh`，再喺 `Confirmation:` 打準 `APPLY`。GUI：apply.yml 頁 Run workflow，`confirm` 打準 `APPLY`，再批准 `gcp-apply`。把程式推上 GitHub **仍然唔會**自動 apply。換映像嘅快樂路徑係一張 pin-only pull request 加一次 apply：等到 Ready 先切 100% 同現有 0% `cand`，記錄 pull request 唔好再 apply。唔好再把兩次人手 apply 寫成現行設計。見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)、[`HARNESS.md`](HARNESS.md) 第 10 節，同產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md)。
 - 產品倉 `main` 要追上最新先可以合併。指定確認人於 2026-12-01 親眼確認 Settings「Require branches to be up to date before merging」已經開啟；本倉冇用 API 核對 `strict`。落後 `main` 就唔好另開 pull request。見 [`HARNESS.md`](HARNESS.md) 第 9 節。呢項唔守護官方 apply。
 - 本倉 `main` 經典分支保護已經由本倉擁有者開啟（2026-11-29 約 21:52 香港時間），並於 2026-11-30 調整審查要求。必須經 pull request 先入 `main`；`required_approving_review_count` 係 0（唔要求 GitHub 批准審查）、唔要求 CODEOWNERS 審查、陳舊審查會作廢、管理員都要守規則；冇必需要求嘅狀態檢查（本倉冇 Actions workflow，格式檢查仍然本地跑 `python3 scripts/check_memory_schema.py`）；唔准強推、唔准刪分支。官方記憶只可以由指定確認人自己改檔、開自己嘅 PR；「合 PR #N」只用於確認人自己嗰張；同學唔可以開檢測倉官方記憶 PR。見 [`HARNESS.md`](HARNESS.md) 第 4、7 節。
