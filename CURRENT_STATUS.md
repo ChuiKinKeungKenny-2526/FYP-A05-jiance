@@ -98,7 +98,7 @@ revision: v2
 id: IDEA-001
 category: 理想／未做
 who: 設計確認
-what: Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用。#檢查通知放短通知，包括討論串已經寫低模型補充，唔會自動貼 CI 結果。#待確認通知係真風險等官方確認時通知指定確認人。官方記憶確認仍然只係指定確認人自己改檔、開自己嘅檢測倉 pull request；Emoji、「確認」或 OK 唔算確認，亦唔算產品合併。對住產品 main、已經可以審查嘅人類 fork 或 pull request（草稿要等；Dependabot 同其他機械人唔開），若未有論壇帖，會自動開 Discord「請審查、準備入 main」（而家仍然係討論入口）。要跟嘅新標準：真正產品 PR 用 GitHub 留言；Discord 只用嚟討論。CI 自動解釋、自動 @、自動開解釋帖、夜間品質審查、第一線重調、以及改用 GitHub 留言做真正產品 PR 審查主場，都未上線，唔好寫成已經運行。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md、HARNESS.md。
+what: "Discord 伺服器「泊車副駕 官方」已經存在。論壇同五個用法標籤已經有，第一線已經接上，可以回覆呢五種用法，包括人手用「請審查、準備入 main」開討論帖。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用。#檢查通知放短通知，包括討論串已經寫低模型補充，仍然唔會自動貼 CI 結果。#待確認通知係真風險等官方確認時通知指定確認人。官方記憶確認仍然只係指定確認人自己改檔、開自己嘅檢測倉 pull request；Emoji、「確認」或 OK 唔算確認，亦唔算產品合併。第一線已經唔會再自動開 Discord「請審查、準備入 main」（產品 PR #44，已合併並部署到 Project B）。真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。Discord 人手用法「解釋檢查失敗」仍然保留；唔會自動開呢類解釋帖。產品倉 .github/workflows/ci-failure-note.yml（工作流程名「檢查失敗留言」；產品 PR #46）會喺名為 CI 的工作流程完結之後，由 main 跑。只會喺對住產品 main、而且必需要求檢查名剛好係 ci 失敗時，喺嗰張產品 pull request 留一則去重留言。high-risk 同 ai-explain（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 ci 失敗。呢條路徑冇用 Vertex／模型。自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖都未上線，唔好寫成已經運行。同學尚未獲通知開始使用。詳見 DISCORD_USAGE.md、HARNESS.md。"
 area: Discord
 until_when: null
 links:
@@ -106,7 +106,7 @@ links:
   - MASTER_DESIGN.md
   - HARNESS.md
   - DEC-007
-revision: v5
+revision: v6
 ```
 
 ### IDEA-003 收集同確認動作面
@@ -131,7 +131,7 @@ revision: v3
 id: IDEA-004
 category: 理想／未做
 who: 設計確認
-what: 要跟嘅新標準已寫入 HARNESS／PACK／MASTER_DESIGN。現況要分清已上線同尚未上線，唔好寫成全部已經運行或全部未做：（1）產品 main 合併掣已經強制 ci、high-risk 同 ai-explain；（2）真正產品 PR 改用 GitHub 留言做審查主場（線上第一線仍然自動開 Discord 審查帖）尚未上線；（3）監測／第一線機械人寫入現況板「待確認」（`PEND-###`）的窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線；（4）dispatch-official-apply.sh 更新後，已列名 gcp-apply reviewer 用已登入 gh 自動批准 gcp-apply 尚未上線。GUI Run workflow 仍然要喺 confirm 欄打準 APPLY；唔改 GUI 表單設計。封閉名單仍然空，唔好新設。
+what: "要跟嘅新標準已寫入 HARNESS／PACK／MASTER_DESIGN。現況要分清已上線同尚未上線，唔好寫成全部已經運行或全部未做：（1）產品 main 合併掣已經強制 ci、high-risk 同 ai-explain；（2）真正產品 PR 的審查主場已經係 GitHub 留言（產品 PR #44）；Discord 只用嚟討論。第一線已經唔會再自動開 Discord「請審查、準備入 main」。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖；（3）監測／第一線機械人寫入現況板「待確認」（`PEND-###`）的窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線；（4）bash scripts/dispatch-official-apply.sh（產品 PR #33）仍然要先打準 APPLY 先會 dispatch。之後，若已登入嘅 gh 帳號係已列名嘅 gcp-apply User reviewer，腳本可以只自動批准呢一次剛 dispatch 的 run。若自動批准失敗或呢個登入唔在名單，仍然要人手喺該 run 批准 gcp-apply。合併產品 main 仍然唔會自動 apply。本地 terraform apply 唔係官方。Dispatch 本身唔係 terraform apply。GUI Run workflow 仍然要喺 confirm 欄打準 APPLY；唔改 GUI 表單設計。封閉名單仍然空，唔好新設。"
 area: 審查流程
 until_when: null
 links:
@@ -139,5 +139,5 @@ links:
   - PACK.md
   - MASTER_DESIGN.md
   - CURRENT_STATUS.md
-revision: v4
+revision: v5
 ```

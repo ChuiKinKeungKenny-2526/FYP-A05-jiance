@@ -36,7 +36,7 @@
 | 角色 | 責任 | 限制 |
 |---|---|---|
 | 同學同佢哋嘅編程 AI | 查詢、可行性、向指定確認人講建議、喺分支改產品碼、開**產品** PR | 唔能寫入已拍板；唔可以開檢測倉官方記憶 PR；未確認唔當官方 |
-| 雲端第一線 AI（Project B） | 答現況同已知差距、解釋檢查失敗、審查對住產品 `main` 嘅 PR、整理「建議紀錄」、篩選係咪影響全局 | **已經運行**：Cloud Run 服務 `parking-review-bot`，專案 `fyp-a05-jiance-review`（地區 `asia-east2`）。讀本倉同公開產品倉官方 Git。唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端。建議紀錄只係紀錄。對住產品 `main`、可以審查嘅人類 fork 或 pull request，自動開 Discord「請審查、準備入 main」已經運行（草稿要等；Dependabot 同其他機械人唔開）。要跟嘅新標準：真正產品 PR 用 GitHub 留言；Discord 只用嚟討論。CI 自動解釋、自動 @、夜間品質審查、第一線重調、同 GitHub 留言主場，都未上線。現況板「待確認」窄路已經上線：只開或更新檢測倉 pull request，只改「待確認」節（`PEND-###`）；唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線。第一線唔可以自行合併或確認 |
+| 雲端第一線 AI（Project B） | 答現況同已知差距、解釋檢查失敗、審查對住產品 `main` 嘅 PR、整理「建議紀錄」、篩選係咪影響全局 | **已經運行**：Cloud Run 服務 `parking-review-bot`，專案 `fyp-a05-jiance-review`（地區 `asia-east2`）。讀本倉同公開產品倉官方 Git。唔可以確認，唔可以寫已拍板正文，亦唔寫入產品 App 雲端。建議紀錄只係紀錄。第一線已經唔會再自動開 Discord「請審查、準備入 main」。真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。產品倉 `.github/workflows/ci-failure-note.yml`（工作流程名「檢查失敗留言」）會喺名為 `CI` 的工作流程完結之後，由 `main` 跑；只會喺對住產品 `main`、而且必需要求檢查名剛好係 `ci` 失敗時，喺嗰張產品 pull request 留一則去重留言。`high-risk` 同 `ai-explain`（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 `ci` 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留，亦唔會自動開解釋帖。`#檢查通知` 仍然唔會自動貼 CI 結果。自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖都未上線。現況板「待確認」窄路已經上線：只開或更新檢測倉 pull request，只改「待確認」節（`PEND-###`）；唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線。第一線唔可以自行合併或確認 |
 | 設計顧問 | 只係顧問，幫指定確認人一項項討論待確認項目 | 同學唔會同佢傾。**唔係必要閘口** |
 | 指定確認人 | 自己改官方記憶檔、開自己嘅檢測倉 PR；審閱建議後自己決定點改；將來可用「收集」處理隊列 | 無自動批准、無批量確認。「合 PR #N」仍然只可以由指定確認人使用，包括第一線開出嚟、只改現況板「待確認」嘅 PR。產品 PR 永唔用「合」 |
 
@@ -70,9 +70,11 @@
 
 細 diff 都可以係高風險。影響面掃描之後，對齊而且非高風險嘅細 PR，用短評「可以入」，唔使長文。掃到高風險，先出長評，並用較深層模型。
 
-**真正產品 PR 用 GitHub 留言（要跟；尚未上線做主場）：** 真正產品 PR 統一用 GitHub 留言；Discord 只用嚟討論。Discord「確認」或反應唔係產品合併。
+**真正產品 PR 用 GitHub 留言（已經上線）：** 真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。Discord「確認」或反應唔係產品合併。第一線已經唔會再自動開 Discord「請審查、準備入 main」。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。第一線仍然可以回覆已有討論。唔審每一個直接推去工作分支嘅 commit。
 
-**自動開 Discord 審查帖（已經運行，屬討論入口）：** 只對住產品倉 `main`。已經可以審查（唔係草稿）嘅人類 fork 或 pull request，若未有論壇帖，會自動開一張「請審查、準備入 main」。草稿要等。Dependabot 同其他機械人唔會開。唔審每一個直接推去工作分支嘅 commit。第一線仍然可以回覆已有討論。CI 自動解釋、自動 @、夜間品質審查、第一線重調、同改用 GitHub 留言做審查主場，都未上線，唔好寫成已經運行。
+**檢查失敗留言（已經上線；產品倉 Actions）：** `.github/workflows/ci-failure-note.yml`（工作流程名「檢查失敗留言」）會喺名為 `CI` 的工作流程完結之後，由 `main` 跑。只會喺對住產品 `main`、而且必需要求檢查名剛好係 `ci` 失敗時，喺嗰張產品 pull request 留一則去重留言。`high-risk` 同 `ai-explain`（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 `ci` 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留；唔會自動開呢類解釋帖。`#檢查通知` 仍然唔會自動貼 CI 結果。
+
+**尚未上線、唔好寫成已經運行：** 自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖。
 
 歡迎細、可增量嘅 PR。產品倉 pull request 檢查已經喺產品 `main`（見第 9 節同產品倉 `docs/CICD_DESIGN.md`）。推送仍然唔會自動 apply。
 
@@ -125,7 +127,7 @@ Demo 暫用必須寫「用到幾時」。過期之後，收集時要再出現，
 
 - 唔自動部署、唔自動 `terraform apply` 去產品雲端。把程式推上 GitHub 仍然唔會自動 apply。
 - 產品倉官方 apply 路徑已經喺產品 `main`：`.github/workflows/apply.yml` 只可以由 `main` 以 `workflow_dispatch` 觸發，要輸入 `APPLY`，並經 GitHub Environment `gcp-apply` 批准。`push` 或 `pull_request` 唔會自動 apply。官方頁：https://github.com/ChuiKinKeungKenny-2526/FYP-A05/actions/workflows/apply.yml 。細節見產品倉 [`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)。
-- **IDE：** `bash scripts/dispatch-official-apply.sh`（指令本身冇 `APPLY`、冇參數）；喺 `Confirmation:` 打準 `APPLY` 再 Enter。呢句只係 dispatch 上面同一個 `apply.yml`、ref `main`，唔係本地 `terraform apply`，亦唔會自動批准 `gcp-apply`。**意圖中方便做法（尚未上線）：** 腳本更新後，已列名 reviewer 用已登入 `gh` 可自動批准 `gcp-apply`；URL 留嚟睇結果。
+- **IDE：** `bash scripts/dispatch-official-apply.sh`（指令本身冇 `APPLY`、冇參數）；喺 `Confirmation:` 打準 `APPLY` 再 Enter。未打準 `APPLY` 就唔會 dispatch。呢句只係 dispatch 上面同一個 `apply.yml`、ref `main`，唔係本地 `terraform apply`。Dispatch 本身唔係 terraform apply。打準 `APPLY` 之後，若已登入嘅 `gh` 帳號係已列名嘅 `gcp-apply` User reviewer，腳本可以只自動批准呢一次剛 dispatch 的 run。若自動批准失敗或呢個登入唔在名單，仍然要人手喺該 run 批准 `gcp-apply`。URL 留嚟睇結果。合併產品 `main` 仍然唔會自動 apply。本地 `terraform apply` 唔係官方。
 - **GUI（要保留）：** 開 apply.yml 頁 → Run workflow → branch `main` → `confirm` 欄打準 `APPLY` → 綠色 Run workflow → 新 run 再批准 `gcp-apply`（呢頁唔使打字）。`confirm` 唔係準 `APPLY`，plan 仍會跑但 apply 會跳過。唔好把 GUI 寫成「只點掣、唔使打字」。下次正式 apply 由指定確認人自己試 GUI；有問題再改；而家唔改 GUI 表單設計。
 - 本地 `terraform apply` 唔係官方。只喺會改雲端嘅合併之後先需要 official apply。合併 ≠ 已上線。
 - 本檢測倉**唔會**加入產品用嘅 `apply.yml`，亦唔改產品倉分支保護。
@@ -185,9 +187,9 @@ python3 scripts/check_memory_schema.py
 - 同學尚未獲通知開始使用。見 [`DISCORD_USAGE.md`](DISCORD_USAGE.md)。
 - 確認或駁回之後自動回流（更新現況板、出新精煉包、喺原討論通知結果）。
 - 指定確認人嘅兩個確認入口：（甲）對話「收集」流程；（乙）只有擁有者可用嘅後備動作面（私人頻道掣或細確認頁係同一後備入口嘅實作選擇）。兩個入口共用允許名單同審計。仍然未建成。
-- 產品合併前門、GitHub 留言、現況板窄路同 apply 方便做法（詳見現況板 `IDEA-004`）：（1）產品 `main` 合併掣已經強制 `ci`、`high-risk` 同 `ai-explain`；（2）真正產品 PR 改用 GitHub 留言做審查主場尚未上線；（3）監測／第一線機械人寫入現況板「待確認」（`PEND-###`）的窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線；（4）`dispatch-official-apply.sh` 更新後自動批准 `gcp-apply` 尚未上線。（2）（4）唔好寫成已經運行。
+- 產品合併前門、GitHub 留言、現況板窄路同 apply 方便做法（詳見現況板 `IDEA-004`）：（1）產品 `main` 合併掣已經強制 `ci`、`high-risk` 同 `ai-explain`；（2）真正產品 PR 的審查主場已經係 GitHub 留言；Discord 只用嚟討論；第一線已經唔會再自動開 Discord「請審查、準備入 main」；（3）監測／第一線機械人寫入現況板「待確認」（`PEND-###`）的窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 `main`；狀態欄寫入尚未上線；（4）`bash scripts/dispatch-official-apply.sh` 仍然要先打準 `APPLY` 先會 dispatch；已列名嘅 `gcp-apply` User reviewer 用已登入 `gh` 可以只自動批准呢一次剛 dispatch 的 run；若自動批准失敗或登入唔在名單，仍然要人手批准。GUI `confirm` 仍然要打準 `APPLY`。本地 `terraform apply` 唔係官方。Dispatch 本身唔係 terraform apply。
 
-Discord 伺服器「泊車副駕 官方」、論壇同五個用法標籤已經有，第一線可以回覆呢五種用法。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用，唔再列做未實作。對住產品 `main`、可以審查嘅人類 fork 或 pull request 自動開「請審查、準備入 main」已經運行（草稿要等；Dependabot 同其他機械人唔開），唔再列做未實作。CI 自動解釋、自動 @、自動開解釋帖、夜間品質審查、第一線重調未上線，唔好寫成已經運行，亦唔好當成已經拍板嘅下一期。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線 Cloud Run 服務 `parking-review-bot` 已經運行，見第 3 節同第 9 節。唔再列做未實作。硬限制不變：唔可以確認，唔可以寫已拍板正文，唔寫入產品 App 雲端。
+Discord 伺服器「泊車副駕 官方」、論壇同五個用法標籤已經有，第一線可以回覆呢五種用法，包括人手用「請審查、準備入 main」開討論帖。#檢查通知同只有確認人可睇嘅 #待確認通知已經存在並在用，唔再列做未實作。第一線已經唔會再自動開 Discord「請審查、準備入 main」，唔再列做未實作。真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。產品倉 `.github/workflows/ci-failure-note.yml`（工作流程名「檢查失敗留言」）會喺名為 `CI` 的工作流程完結之後，由 `main` 跑；只會喺對住產品 `main`、而且必需要求檢查名剛好係 `ci` 失敗時留一則去重留言。`high-risk` 同 `ai-explain`（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 `ci` 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留，亦唔會自動開解釋帖。`#檢查通知` 仍然唔會自動貼 CI 結果。自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖未上線，唔好寫成已經運行，亦唔好當成已經拍板嘅下一期。獨立審查專案（Project B）`fyp-a05-jiance-review`（地區 `asia-east2`，帳單已連結）同第一線 Cloud Run 服務 `parking-review-bot` 已經運行，見第 3 節同第 9 節。唔再列做未實作。硬限制不變：唔可以確認，唔可以寫已拍板正文，唔寫入產品 App 雲端。
 
 產品倉 CI／官方 apply 路徑，同本倉 `main` 分支保護，已經落地，見第 9 節。唔再列做未實作。
 

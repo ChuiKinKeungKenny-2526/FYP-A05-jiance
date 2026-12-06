@@ -66,10 +66,10 @@ id: DEC-004
 status: 已拍板
 title: 雲端第一線 AI 每次必讀當下 Git；不可確認或寫入已拍板
 date: "2026-12-06"
-revision: v5
+revision: v6
 supersedes: []
 superseded_by: null
-summary: Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議紀錄、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶；建議紀錄只係紀錄，唔等於改咗官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。對住產品 main、可以審查嘅人類 fork 或 pull request，若未有論壇帖，會自動開 Discord「請審查、準備入 main」（草稿要等；Dependabot 同其他機械人唔開）。要跟嘅新標準：真正產品 PR 用 GitHub 留言，Discord 只用嚟討論；呢項同 CI 自動解釋、自動 @、夜間品質審查、第一線重調都未上線，唔好寫成已經運行。機械人寫現況板「待確認」（PEND-###）嘅窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 main；狀態欄寫入尚未上線。
+summary: "Project B 嘅雲端 AI 係同學第一線：答現況、解釋檢查失敗、審查對住產品 main 嘅 PR、整理建議紀錄、篩選全局影響。佢必須每次讀當下 Git 官方文件同現況板，並註明版本。Discord 舊傾偈唔可以蓋過 Git。佢唔可以確認，唔可以寫已拍板正文，亦唔可以把對話自動學進官方記憶；建議紀錄只係紀錄，唔等於改咗官方記憶。第一線服務 parking-review-bot 已經喺 fyp-a05-jiance-review（asia-east2）運行。第一線已經唔會再自動開 Discord「請審查、準備入 main」（產品 PR #44，已合併並部署到 Project B）。真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。產品倉 .github/workflows/ci-failure-note.yml（工作流程名「檢查失敗留言」；產品 PR #46）會喺名為 CI 的工作流程完結之後，由 main 跑。只會喺對住產品 main、而且必需要求檢查名剛好係 ci 失敗時，喺嗰張產品 pull request 留一則去重留言。high-risk 同 ai-explain（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 ci 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留，亦唔會自動開解釋帖。#檢查通知仍然唔會自動貼 CI 結果。自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖都未上線，唔好寫成已經運行。機械人寫現況板「待確認」（PEND-###）嘅窄路已經上線：只開或更新檢測倉 pull request，唔推送或合併檢測倉 main；狀態欄寫入尚未上線。"
 links:
   - MASTER_DESIGN.md
   - HARNESS.md
@@ -214,11 +214,11 @@ links:
 id: DEC-021
 status: 已拍板
 title: 產品 PR 經前門合併；真正產品 PR 用 GitHub 留言；Discord 只討論
-date: "2026-12-05"
-revision: v3
+date: "2026-12-06"
+revision: v4
 supersedes: []
 superseded_by: null
-summary: 產品 PR 合併前門為：CI 通過、追上 main、以實際改動檔做第一輪高風險檢查、之後 AI 解釋。高風險檢查係第一道普通合併阻擋；AI 負責解釋同升級。真正產品 PR（唔係齋討論）統一用 GitHub 留言；Discord 只用嚟討論；Discord 確認或反應唔係產品合併。產品 main 合併掣而家強制 ci、high-risk 同 ai-explain。改用 GitHub 留言做審查主場尚未上線，唔好寫成已經運行。合併產品 main 唔等於更新官方記憶，亦唔等於已經上雲。
+summary: "產品 PR 合併前門為：CI 通過、追上 main、以實際改動檔做第一輪高風險檢查、之後 AI 解釋。高風險檢查係第一道普通合併阻擋；AI 負責解釋同升級。真正產品 PR（唔係齋討論）統一用 GitHub 留言；Discord 只用嚟討論；Discord 確認或反應唔係產品合併。產品 main 合併掣而家強制 ci、high-risk 同 ai-explain。審查主場已經上線：第一線已經唔會再自動開 Discord「請審查、準備入 main」。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。合併產品 main 唔等於更新官方記憶，亦唔等於已經上雲。"
 links:
   - HARNESS.md
   - MASTER_DESIGN.md
@@ -233,10 +233,10 @@ id: DEC-022
 status: 已拍板
 title: 現況板記錄已入 main 或已上雲但記憶未對齊；待確認窄路已上線；狀態欄尚未上線
 date: "2026-12-06"
-revision: v2
+revision: v3
 supersedes: []
 superseded_by: null
-summary: "要理解最新狀態就去現況板。ALIGN-### 必須留下「代碼已入、記憶未確認」，並分清只入咗 main 未上雲、同已正式上雲但仍未對齊；唔可以無聲消失，亦唔另開第三個地方。同學同同學編程 AI 唔可以改現況板或官方記憶。窄路：現況板「待確認」寫入已上線。監測／第一線機械人可以喺符合條件時，開或更新一張檢測倉 pull request，只改現況板「待確認」節（PEND-###）；唔可以推送或合併檢測倉 main，唔可以改已拍板正文，亦唔可以改現況板其他節。狀態欄寫入尚未上線。觸發只限第一線回覆同時有 enter_pending、pending_draft、同非空嘅待確認通知（pending_notice）；queued、確認人討論、模型補充唔會寫板。權杖缺失就安全略過：唔開 PR、唔寫入、唔算確認。第一線可以開或更新呢張只改待確認嘅 PR，但唔可以自行合併或確認；「合 PR #N」仍然只可以由指定確認人使用，包括呢啲 PR。同學同同學編程 AI 仍然唔可以自己開檢測倉官方記憶 pull request；他人開咗亦唔應合併。確認人之後會睇情況寫入已拍板並剷除重複或過時項。官方 apply 只喺會改雲端嘅合併之後；IDE 用 dispatch-official-apply.sh 並喺 Confirmation 打準 APPLY；GUI 仍然要喺 confirm 欄打準 APPLY。意圖中嘅 IDE 自動批准 gcp-apply 尚未上線。本地 terraform apply 唔係官方。"
+summary: "要理解最新狀態就去現況板。ALIGN-### 必須留下「代碼已入、記憶未確認」，並分清只入咗 main 未上雲、同已正式上雲但仍未對齊；唔可以無聲消失，亦唔另開第三個地方。同學同同學編程 AI 唔可以改現況板或官方記憶。窄路：現況板「待確認」寫入已上線。監測／第一線機械人可以喺符合條件時，開或更新一張檢測倉 pull request，只改現況板「待確認」節（PEND-###）；唔可以推送或合併檢測倉 main，唔可以改已拍板正文，亦唔可以改現況板其他節。狀態欄寫入尚未上線。觸發只限第一線回覆同時有 enter_pending、pending_draft、同非空嘅待確認通知（pending_notice）；queued、確認人討論、模型補充唔會寫板。權杖缺失就安全略過：唔開 PR、唔寫入、唔算確認。第一線可以開或更新呢張只改待確認嘅 PR，但唔可以自行合併或確認；「合 PR #N」仍然只可以由指定確認人使用，包括呢啲 PR。同學同同學編程 AI 仍然唔可以自己開檢測倉官方記憶 pull request；他人開咗亦唔應合併。確認人之後會睇情況寫入已拍板並剷除重複或過時項。官方 apply 只喺會改雲端嘅合併之後；IDE 用 dispatch-official-apply.sh 並喺 Confirmation 打準 APPLY，未打準就唔會 dispatch；GUI 仍然要喺 confirm 欄打準 APPLY。打準 APPLY 之後，若已登入嘅 gh 帳號係已列名嘅 gcp-apply User reviewer，腳本可以只自動批准呢一次剛 dispatch 的 run。若自動批准失敗或呢個登入唔在名單，仍然要人手喺該 run 批准 gcp-apply。合併產品 main 仍然唔會自動 apply。Dispatch 本身唔係 terraform apply。本地 terraform apply 唔係官方。"
 links:
   - CURRENT_STATUS.md
   - PACK.md
