@@ -1,13 +1,14 @@
 # FYP-A05 檢測
 
-呢個倉庫係 FYP-A05 **官方記憶同架構審查約定**，獨立於產品 App 倉庫。
+呢個倉庫而家仍然放住 FYP-A05 **官方記憶同架構審查約定**。要跟：官方記憶之後住喺產品倉固定前綴資料夾 `jiance檢測倉/`，唔散入 `docs/`，亦唔堆在產品倉根目錄。搬遷尚未開始。而家仍然讀本倉。產品倉該資料夾而家只係過時副本，唔好而家改讀。
 
-公開網址：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
+公開網址（而家嘅官方記憶；搬遷完成後留作歷史倉）：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 
-- 產品倉（App、雲端程式、Terraform）：[https://github.com/ChuiKinKeungKenny-2526/FYP-A05](https://github.com/ChuiKinKeungKenny-2526/FYP-A05)
-- 本倉只保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness
+- 產品倉（App、雲端程式、Terraform；搬遷完成後官方記憶住喺 `jiance檢測倉/`）：[https://github.com/ChuiKinKeungKenny-2526/FYP-A05](https://github.com/ChuiKinKeungKenny-2526/FYP-A05)
+- 而家本倉仍然保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness。搬遷完成後，呢啲官方記憶檔改住產品倉 `jiance檢測倉/`；舊檢測倉留低，唔刪、唔封存，之後唔再當官方記憶來源
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
 - 同學唔使登入都可以讀呢個公開倉庫
+- 三道閘仍然分開：入產品 `main`（產品功能／應用程式碼）、更新官方記憶、official apply。產品功能 pull request 唔可以順便改 `jiance檢測倉/`。而家尚未搬遷，亦尚未改分支保護或 CODEOWNERS。Firestore 仍然唔做第二真相，唔可以蓋過 Git
 
 產品細節以產品倉官方文件為準，尤其是 [`docs/UNIFIED_BASELINE.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/UNIFIED_BASELINE.md)、[`docs/OFFICIAL_STATUS.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/OFFICIAL_STATUS.md)、[`docs/CICD_DESIGN.md`](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/docs/CICD_DESIGN.md) 同 [README](https://github.com/ChuiKinKeungKenny-2526/FYP-A05/blob/main/README.md)。本倉唔另建第二份產品基線，亦唔複製產品倉全文。對齊產品官方 `main` 至 2026-12-01 19:56（香港時間）`57bc16244555561ba8ebf19d644b3094cd05778c`（產品 PR #30）。即時修訂名、digest、流量百分比唔寫喺本倉。快樂路徑同 2026-11-30 歷史 apply 見 [`MASTER_DESIGN.md`](MASTER_DESIGN.md)。
 
@@ -47,12 +48,15 @@ python3 scripts/check_memory_schema.py
 可選：`python3 scripts/check_memory_schema.py --root .`  
 成功完結碼係 0；有錯會列出檔案同項目編號。
 
+而家喺本檢測倉倉庫根目錄跑上面嗰句。搬遷完成後，改喺產品倉 `jiance檢測倉/` 資料夾跑同一句 `python3 scripts/check_memory_schema.py`（該資料夾就係搬遷後嘅官方記憶根目錄）。搬遷尚未開始，而家唔好對住產品倉過時副本跑。
+
 ## 而家仲未做嘅
 
 以下已經設計，但**尚未建成**，唔好當成已經上線：
 
 - 自動 @、夜間品質審查、第一線重調未上線。自動開 Discord「解釋檢查失敗」帖仍然停、未做。同學尚未獲通知開始使用
 - 指定確認人嘅「收集／確認」動作面
+- 官方記憶搬入產品倉 `jiance檢測倉/` 尚未開始。產品倉該資料夾而家只係過時副本，唔好而家改讀。分支保護、CODEOWNERS、路徑限制喺搬遷時先落地。見 DEC-001
 
 以下**已經落地**，唔好再寫成未做：
 
