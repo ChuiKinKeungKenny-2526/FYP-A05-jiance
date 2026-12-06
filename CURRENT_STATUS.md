@@ -1,6 +1,8 @@
 # 現況板
 
-呢份係可搜尋嘅現況清單，以本 Git 檔為準。Discord 只負責討論同通知，唔代替呢份板。
+呢份係可搜尋嘅現況清單。而家以本 Git 檔為準。Discord 只負責討論同通知，唔代替呢份板。
+
+而家仍然用本檢測倉；產品倉 `jiance檢測倉/` 而家係過時副本，搬遷後先至成為官方記憶來源。見 [`DECISIONS.md`](DECISIONS.md) DEC-001。
 
 每次做查詢、可行性、建議或審查之前，都要先讀呢份板。要理解最新狀態（包括已入產品 `main` 或已正式上雲、但官方記憶尚未對齊），就去呢度睇，唔好另開第三個地方。精煉包版本見 [`PACK.md`](PACK.md)。同學同同學編程 AI 唔可以改呢份板；官方記憶檔只可以由指定確認人編輯。例外：監測／第一線機械人可以開或更新一張檢測倉 pull request，只改呢份板「待確認」節（`PEND-###`）；唔可以推送或合併本倉 `main`，唔可以改已拍板正文，亦唔可以改其他節。狀態欄寫入尚未上線。呢張待確認 PR 仍然要由指定確認人合併；第一線唔可以自行合併或確認。「合 PR #N」仍然只可以由指定確認人使用。
 
@@ -140,4 +142,21 @@ links:
   - MASTER_DESIGN.md
   - CURRENT_STATUS.md
 revision: v5
+```
+
+### IDEA-005 官方記憶搬入產品倉 `jiance檢測倉/`
+
+```memory-item
+id: IDEA-005
+category: 理想／未做
+who: 設計確認
+what: 見 DEC-001。搬遷尚未開始。
+area: 官方記憶
+until_when: null
+links:
+  - DECISIONS.md
+  - MASTER_DESIGN.md
+  - README.md
+  - DEC-001
+revision: v1
 ```

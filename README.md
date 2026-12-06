@@ -1,11 +1,11 @@
 # FYP-A05 檢測
 
-呢個倉庫係 FYP-A05 **官方記憶同架構審查約定**，獨立於產品 App 倉庫。
+呢個倉庫而家放住 FYP-A05 **官方記憶同架構審查約定**。而家仍然用本檢測倉；產品倉 `jiance檢測倉/` 而家係過時副本，搬遷後先至成為官方記憶來源。見 [`DECISIONS.md`](DECISIONS.md) DEC-001。
 
 公開網址：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 
 - 產品倉（App、雲端程式、Terraform）：[https://github.com/ChuiKinKeungKenny-2526/FYP-A05](https://github.com/ChuiKinKeungKenny-2526/FYP-A05)
-- 本倉只保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness
+- 而家本倉保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
 - 同學唔使登入都可以讀呢個公開倉庫
 
@@ -46,6 +46,8 @@ python3 scripts/check_memory_schema.py
 
 可選：`python3 scripts/check_memory_schema.py --root .`  
 成功完結碼係 0；有錯會列出檔案同項目編號。
+
+而家喺本檢測倉倉庫根目錄跑上面嗰句。搬遷後見 DEC-001。
 
 ## 而家仲未做嘅
 
