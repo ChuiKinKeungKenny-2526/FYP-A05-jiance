@@ -5,7 +5,7 @@
 公開網址：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 
 - 產品倉（App、雲端程式、Terraform）：[https://github.com/ChuiKinKeungKenny-2526/FYP-A05](https://github.com/ChuiKinKeungKenny-2526/FYP-A05)
-- 而家本倉保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness。舊檢測倉留低
+- 而家本倉保存已拍板認知、現況板、已知案例、決策紀錄，同雲端第一線要遵守嘅 Harness
 - 本倉**唔係**產品 App，亦**唔會**、**唔可以**寫入產品所用嘅 Google Cloud 專案
 - 同學唔使登入都可以讀呢個公開倉庫
 

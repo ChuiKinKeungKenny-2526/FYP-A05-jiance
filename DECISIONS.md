@@ -20,7 +20,7 @@ date: "2026-12-06"
 revision: v2
 supersedes: []
 superseded_by: null
-summary: "而家仍然用本檢測倉；產品倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05 嘅 jiance檢測倉/ 而家係過時副本，搬遷後先至成為官方記憶來源。搬遷後以該固定前綴資料夾為唯一來源；舊檢測倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance 留低。已拍板設計、已知案例、現況板、決策紀錄同精煉包以 Git 為準。Firestore 只可放待確認建議、決策歷史摘要同 Demo 捷徑。入產品 main、更新官方記憶、同 official apply 仍然分三道閘。官方記憶更新只經獨立 pull request，只改 jiance檢測倉/，由指定確認人合併。搬遷後喺 jiance檢測倉/ 資料夾跑 python3 scripts/check_memory_schema.py。待確認窄路搬遷後只改 jiance檢測倉/CURRENT_STATUS.md「待確認」節；狀態欄寫入尚未上線。分支保護、CODEOWNERS、路徑限制喺搬遷時落地。現況見 CURRENT_STATUS.md。"
+summary: "而家仍然用本檢測倉；產品倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05 嘅 jiance檢測倉/ 而家係過時副本，搬遷後先至成為官方記憶來源。搬遷後以該固定前綴資料夾為唯一來源。已拍板設計、已知案例、現況板、決策紀錄同精煉包以 Git 為準。Firestore 只可放待確認建議、決策歷史摘要同 Demo 捷徑。入產品 main、更新官方記憶、同 official apply 仍然分三道閘。官方記憶更新只經獨立 pull request，只改 jiance檢測倉/，由指定確認人合併。搬遷後喺 jiance檢測倉/ 資料夾跑 python3 scripts/check_memory_schema.py。待確認窄路搬遷後只改 jiance檢測倉/CURRENT_STATUS.md「待確認」節；狀態欄寫入尚未上線。分支保護、CODEOWNERS、路徑限制喺搬遷時落地。現況見 CURRENT_STATUS.md。"
 links:
   - MASTER_DESIGN.md
   - PACK.md

@@ -40,7 +40,6 @@
 
 - 而家：檢測倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 - 產品倉：https://github.com/ChuiKinKeungKenny-2526/FYP-A05
-- 舊檢測倉留低。搬遷後呢個 URL 留作歷史倉：https://github.com/ChuiKinKeungKenny-2526/FYP-A05-jiance
 - 而家檔案：`PACK.md @ c17abb36` → 檢測倉 `/blob/c17abb36/PACK.md`
 - 搬遷後官方記憶檔：`jiance檢測倉/檔名 @ commit` → 產品倉 `/blob/<commit>/jiance檢測倉/檔名`
 - `產品 PR #12` → 產品倉 `/pull/12`
