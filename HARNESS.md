@@ -64,13 +64,13 @@
 
 **合併掣現況（2026-12-05 再核對）：** 產品倉 `main` 而家強制 `ci`、`high-risk` 同 `ai-explain` 呢三個 required status check。「CI + 高風險檢查 + AI 解釋」已經接到合併掣。
 
-### 3B. 真正產品 PR 用 GitHub 留言（要跟嘅新標準；第一線尚未改完）
+### 3B. 真正產品 PR 用 GitHub 留言（已經上線）
 
-真正產品 PR（唔係齋討論）：統一用 **GitHub 留言**；Discord 只用嚟討論。若 AI 喺 CI 失敗時留 comment，亦留喺 GitHub。Discord 打「確認」、貼反應、或喺討論講一句同意：只係討論，**唔係**官方記憶確認，亦**唔係**產品合併。
+真正產品 PR（唔係齋討論）：審查主場係 **GitHub 留言**；Discord 只用嚟討論。Discord 打「確認」、貼反應、或喺討論講一句同意：只係討論，**唔係**官方記憶確認，亦**唔係**產品合併。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。第一線仍然可以回覆已有討論。第一線已經唔會再自動開 Discord「請審查、準備入 main」。
 
-**尚未上線、唔好寫成已經運行：** 線上第一線仍然會自動開 Discord「請審查、準備入 main」；尚未改做以 GitHub 留言做真正產品 PR 審查主場；CI 自動解釋亦未上線。文件寫嘅係要跟嘅新標準；實作追上之前，人手同審查仍要分清「討論」同「可以合併嘅閘口」。
+**檢查失敗留言（已經上線）：** 產品倉 `.github/workflows/ci-failure-note.yml`（工作流程名「檢查失敗留言」）會喺名為 `CI` 的工作流程完結之後，由 `main` 跑。只會喺對住產品 `main`、而且必需要求檢查名剛好係 `ci` 失敗時，喺嗰張產品 pull request 留一則去重留言。`high-risk` 同 `ai-explain`（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 `ci` 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留；唔會自動開呢類解釋帖。`#檢查通知` 仍然唔會自動貼 CI 結果。
 
-**自動開 Discord 審查帖（已經運行，屬討論入口）：** 對住產品倉 `main`、已經可以審查（唔係草稿）嘅人類 fork 或 pull request，若未有論壇帖，會自動開一張「請審查、準備入 main」。草稿要等。Dependabot 同其他機械人唔會開。CI 自動解釋、自動 @、夜間品質審查、第一線重調、以及改用 GitHub 留言做真正產品 PR 審查主場，都未上線，唔好寫成已經運行。
+**尚未上線、唔好寫成已經運行：** 自動 @、夜間品質審查、第一線重調、同自動開 Discord「解釋檢查失敗」帖。
 
 ## 4. 確認手續
 
@@ -201,11 +201,11 @@ Settings 核取方塊「Require branches to be up to date before merging」已�
 ### IDE／終端機
 
 1. 喺產品倉執行：`bash scripts/dispatch-official-apply.sh`（指令本身冇 `APPLY`、冇參數）。
-2. 喺 `Confirmation:` 提示打準 `APPLY` 再 Enter。
-3. 呢句只係用 `gh` dispatch 產品倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05 嘅 `.github/workflows/apply.yml`、ref `main`，confirm 係 `APPLY`；**唔係**喺本地 `terraform apply`，亦**唔會**自動批准 `gcp-apply`。
-4. 腳本會印出今次 run 網址；用嚟睇結果同（而家）去批准 `gcp-apply`。
+2. 喺 `Confirmation:` 提示打準 `APPLY` 再 Enter。未打準 `APPLY` 就唔會 dispatch。
+3. 呢句只係用 `gh` dispatch 產品倉 https://github.com/ChuiKinKeungKenny-2526/FYP-A05 嘅 `.github/workflows/apply.yml`、ref `main`，confirm 係 `APPLY`；**唔係**喺本地 `terraform apply`。Dispatch 本身唔係 terraform apply。
+4. 腳本會印出今次 run 網址，用嚟睇結果。若已登入嘅 `gh` 帳號係已列名嘅 `gcp-apply` User reviewer，腳本可以只自動批准呢一次剛 dispatch 的 run。若自動批准失敗或呢個登入唔在名單，仍然要人手喺該 run 批准 `gcp-apply`。
 
-**意圖中嘅方便做法（尚未上線，唔好寫成已經運行）：** 腳本更新之後，已列名嘅 `gcp-apply` reviewer 用已登入嘅 `gh` 可以自動批准 `gcp-apply`；IDE 唔使另外開 run URL 只為點批准。URL 仍然留嚟睇結果。GUI 路徑要保留。
+**已經上線：** 打準 `APPLY` 之後，已列名嘅 `gcp-apply` User reviewer 用已登入嘅 `gh` 可以只自動批准呢一次剛 dispatch 的 run。URL 仍然留嚟睇結果。若自動批准失敗或登入唔在名單，仍然要人手喺該 run 批准 `gcp-apply`。GUI 路徑要保留：`confirm` 仍然要打準 `APPLY`，再批准 `gcp-apply`。合併產品 `main` 仍然唔會自動 apply。本地 `terraform apply` 唔係官方。
 
 ### 線上 GUI（要保留）
 

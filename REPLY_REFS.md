@@ -17,8 +17,8 @@
 | 確認人討論 | v1 | 私人討論串同「呢個就係確認版」 |
 | 通知頻道 | v1 | 短通知頻道唔開長討論 |
 | 建議格式 | v2 | 建議兩個來源；建議紀錄只係紀錄 |
-| 產品合併前門 | v1 | CI、高風險檢查、AI 解釋；合併掣已經強制 `ci`、`high-risk` 同 `ai-explain` |
-| 官方 apply | v1 | IDE／GUI 打準 APPLY；自動批准尚未上線 |
+| 產品合併前門 | v2 | CI、高風險檢查、AI 解釋；GitHub 留言主場已上線；`ci` 失敗去重留言 |
+| 官方 apply | v2 | IDE／GUI 打準 APPLY；已列名 reviewer 可自動批准今次 run |
 
 ## 倉庫索引 v1
 
@@ -107,6 +107,8 @@ Discord 打「合 PR #N」、「確認」、「呢個就係確認版」、OK 或
 
 ## 產品合併前門 v1
 
+> 已被產品合併前門 v2 取代，唔好再跟。
+
 1. 產品 CI 通過
 2. 分支追上 `main`
 3. 第一輪高風險檢查 OK（實際改動檔；第一道普通合併阻擋）
@@ -116,7 +118,27 @@ Discord 打「合 PR #N」、「確認」、「呢個就係確認版」、OK 或
 
 ## 官方 apply v1
 
+> 已被官方 apply v2 取代，唔好再跟。
+
 只喺會改雲端嘅合併之後。
 
 - IDE：`bash scripts/dispatch-official-apply.sh` → 喺 `Confirmation:` 打準 `APPLY`。只係 dispatch 產品倉 `apply.yml` ref `main`；唔係本地 terraform apply；而家唔會自動批准 `gcp-apply`。意圖中嘅自動批准尚未上線。
 - GUI：apply.yml 頁 → Run workflow → `main` → `confirm` 打準 `APPLY` → 新 run 批准 `gcp-apply`。唔好寫成 GUI「只點掣、唔使打字」。
+
+## 產品合併前門 v2
+
+1. 產品 CI 通過
+2. 分支追上 `main`
+3. 第一輪高風險檢查 OK（實際改動檔；第一道普通合併阻擋）
+4. AI 解釋（只可以喺高風險已過之後；簡單可以短 OK）
+
+之後先至可以合併。產品 `main` 合併掣而家強制 `ci`、`high-risk` 同 `ai-explain`。真正產品 PR 的審查主場係 GitHub 留言；Discord 只用嚟討論。第一線已經唔會再自動開 Discord「請審查、準備入 main」。五個用法標籤仍然在，包括人手用「請審查、準備入 main」開討論帖。
+
+必需要求檢查名剛好係 `ci` 失敗時，產品倉 `.github/workflows/ci-failure-note.yml`（工作流程名「檢查失敗留言」）會喺名為 `CI` 的工作流程完結之後，由 `main` 跑，喺嗰張產品 pull request 留一則去重留言。`high-risk` 同 `ai-explain`（包括「需要長評」「普通高風險」）唔會因此留呢則留言。呢個工作流程本身唔係必需要求檢查，唔改合併掣；留言寫唔到亦唔會令 `ci` 失敗。呢條路徑冇用 Vertex／模型。Discord 人手用法「解釋檢查失敗」仍然保留，亦唔會自動開解釋帖。`#檢查通知` 仍然唔會自動貼 CI 結果。
+
+## 官方 apply v2
+
+只喺會改雲端嘅合併之後。合併產品 `main` 仍然唔會自動 apply。本地 terraform apply 唔係官方。Dispatch 本身唔係 terraform apply。
+
+- IDE：`bash scripts/dispatch-official-apply.sh` 仍然要先喺 `Confirmation:` 打準 `APPLY` 先會 dispatch。之後，若已登入嘅 `gh` 帳號係已列名嘅 `gcp-apply` User reviewer，腳本可以只自動批准呢一次剛 dispatch 的 run。若自動批准失敗或呢個登入唔在名單，仍然要人手喺該 run 批准 `gcp-apply`。
+- GUI：apply.yml 頁 → Run workflow → `main` → `confirm` 仍然要打準 `APPLY` → 新 run 批准 `gcp-apply`。唔好寫成 GUI「只點掣、唔使打字」。唔改 GUI 表單設計。
